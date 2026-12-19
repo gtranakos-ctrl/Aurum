@@ -1,4 +1,4 @@
-/* Aurum — Service Worker (Έκδοση 32.3)
+/* Aurum — Service Worker (Έκδοση 32.4)
    Στρατηγική offline-first, αποκλειστικά για τα αρχεία της εφαρμογής μέσα στο δικό της πεδίο (scope).
    · Δεν αποθηκεύει οικονομικά δεδομένα, εικόνες χρήστη, αρχεία JSON/CSV ή απαντήσεις σφάλματος.
    · Δεν αγγίζει την IndexedDB «oikonomika» (δεδομένα και αντίγραφα ασφαλείας).
@@ -39,9 +39,9 @@
      Πραγματική απουσία ή αλλοιωμένο περιεχόμενο (μη έγκυρο JSON) = άκυρα μεταδεδομένα, όπως πριν.
    · Εκκαθάριση σε δύο φάσεις: πρώτα ΟΛΟΙ οι έλεγχοι, μετά οι διαγραφές· οποιοδήποτε σφάλμα στους ελέγχους = καμία διαγραφή. */
 'use strict';
-const VERSION='32.3';
-const BUILD='05bd235fb936';     // αποτύπωμα των αρχείων αυτής της έκδοσης
-const ASSETS=[{"path": "index.html", "sha256": "727ef9fd8fac9e020b91568564e8eef9ec552ffbe80af9c4c94f15fd009f73b3", "type": "text/html; charset=utf-8", "size": 942985}, {"path": "manifest.webmanifest", "sha256": "537f2e2738830bae9001044c7791c2b1c04c03f118f61b2e4aa8356b9498dab6", "type": "application/manifest+json", "size": 622}, {"path": "icon-192.png", "sha256": "bc4ecc796dddc4e93d51b0e92c17d497754d16c23f8f35beb66fd729f12eb0e2", "type": "image/png", "size": 52217}, {"path": "icon-512.png", "sha256": "322faca3bacd3600d316d534f3373b484933b66abd43ccff2303fd839268f3b2", "type": "image/png", "size": 420997}, {"path": "apple-touch-icon.png", "sha256": "e068e6c94814fecdcf97d44d9484a520793c7e528f72aa06fc5b6cbd64d09d33", "type": "image/png", "size": 45279}];   // [{path, sha256, type, size}]
+const VERSION='32.4';
+const BUILD='9ed728101eb6';     // αποτύπωμα των αρχείων αυτής της έκδοσης
+const ASSETS=[{"path": "index.html", "sha256": "8540a868f7ac269eb9e3d78a4b34ef6d178a0d1e105ea18af1ef555a97139df2", "type": "text/html; charset=utf-8", "size": 946946}, {"path": "manifest.webmanifest", "sha256": "537f2e2738830bae9001044c7791c2b1c04c03f118f61b2e4aa8356b9498dab6", "type": "application/manifest+json", "size": 622}, {"path": "icon-192.png", "sha256": "bc4ecc796dddc4e93d51b0e92c17d497754d16c23f8f35beb66fd729f12eb0e2", "type": "image/png", "size": 52217}, {"path": "icon-512.png", "sha256": "322faca3bacd3600d316d534f3373b484933b66abd43ccff2303fd839268f3b2", "type": "image/png", "size": 420997}, {"path": "apple-touch-icon.png", "sha256": "e068e6c94814fecdcf97d44d9484a520793c7e528f72aa06fc5b6cbd64d09d33", "type": "image/png", "size": 45279}];   // [{path, sha256, type, size}]
 const SCOPE=new URL(self.registration.scope);
 const PREFIX='oikonomika-app:'+SCOPE.pathname+':';      // μόνο αυτή η εφαρμογή, σε αυτόν τον φάκελο
 const CACHE=PREFIX+VERSION+'-'+BUILD;

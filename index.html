@@ -902,6 +902,17 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
 .ce-chip:active{background:var(--press)}
 .ce-chip:disabled{opacity:.4}
 #ov-catedit .ce-busy{justify-content:flex-start;padding:0 0 6px}
+/* Φόντο προσωπικού PNG. Δεν επηρεάζει το χρώμα κατηγορίας ή τη διαφάνεια του αρχείου. */
+#cePngBg{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:2px 14px 4px}
+#cePngBg .ce-bg-title{color:var(--text2);font-size:14px;flex:1}
+#cePngBg .ce-chip{min-height:44px;padding:0 10px;justify-content:center;position:relative}
+#cePngBg .ce-bg-picker{cursor:pointer;overflow:hidden}
+#cePngBg .ce-bg-picker:focus-within{outline:2px solid var(--gold);outline-offset:1px}
+#cePngBg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;padding:0;cursor:pointer}
+#cePngBg .ce-bg-dot{height:18px;width:18px;border-radius:50%;box-shadow:0 0 0 1px #ffffff42;flex:none;background:conic-gradient(#ff657c,#ffcf52,#73d797,#61bff1,#ad89ff,#ff657c)}
+#cePngBg .ce-bg-clear{background:conic-gradient(#666671 25%,#ddd 0 50%,#666671 0 75%,#ddd 0) 0 0 / 10px 10px}
+#cePngBg [aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
+#ov-catedit:not(.ce-short) .ce-top.ce-has-png{max-height:calc(100% - 250px);overflow-y:auto;overscroll-behavior:contain}
 .ce-colors{display:flex;gap:2px;overflow-x:auto;padding:2px 12px 6px;scrollbar-width:none}
 .ce-colors::-webkit-scrollbar{display:none}
 .ce-colors button{flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%}
@@ -1609,7 +1620,7 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
     <div class="card">
       <button class="pref" id="stHelp" onclick="openHomeHelp()"><svg viewBox="0 0 24 24"><path d="M11 18h2v-2h-2zm1-16a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm0-14a4 4 0 0 0-4 4h2a2 2 0 1 1 4 0c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4z"/></svg><div><div class="t">Βοήθεια</div><div class="d">Προσαρμογή της Επισκόπησης και προσθήκη συναλλαγών.</div></div></button>
       <button class="pref" id="stOffline" onclick="openOfflinePage()"><svg viewBox="0 0 24 24"><path d="M19.4 10A7.5 7.5 0 0 0 5.4 8 6 6 0 0 0 6 20h13a5 5 0 0 0 .4-10zM19 18H6a4 4 0 0 1-.4-8l1.1-.1.5-1A5.5 5.5 0 0 1 17.5 10l.3 1.5 1.5.1A3 3 0 0 1 19 18zm-8.5-2.2-3-3 1.4-1.4 1.6 1.6 4.6-4.6 1.4 1.4z"/></svg><div><div class="t">Λειτουργία χωρίς σύνδεση</div><div class="d">Κατάσταση προετοιμασίας και ενημερώσεις της εφαρμογής.</div></div></button>
-      <div class="pref" style="cursor:default"><svg viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/></svg><div><div class="t">Έκδοση</div><div class="d" id="verInfo">32.3 (19-12-2026)</div></div></div>
+      <div class="pref" style="cursor:default"><svg viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/></svg><div><div class="t">Έκδοση</div><div class="d" id="verInfo">32.4 (19-12-2026)</div></div></div>
     </div>
   </div>
 </section>
@@ -1803,7 +1814,7 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
 <!-- ======== ΣΥΡΤΑΡΙ ======== -->
 <div class="dscrim" id="dscrim" onclick="closeDrawer()"></div>
 <nav class="drawer" id="drawer">
-  <div class="drawer-h"><img class="dh-icon" src="apple-touch-icon.png" width="44" height="44" alt="" draggable="false"><div class="dh-t"><span class="dh-name">Aurum</span><small>Έκδοση 32.3</small></div></div>
+  <div class="drawer-h"><img class="dh-icon" src="apple-touch-icon.png" width="44" height="44" alt="" draggable="false"><div class="dh-t"><span class="dh-name">Aurum</span><small>Έκδοση 32.4</small></div></div>
   <button class="dr on" data-v="v-home" onclick="navTop('v-home')"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg>Επισκόπηση</button>
   <button class="dr" data-v="v-summary" onclick="navTop('v-summary')"><svg viewBox="0 0 24 24"><path d="M3 5h18v2H3zm0 6h18v2H3zm0 6h18v2H3z"/></svg>Σύνοψη</button>
   <button class="dr" data-v="v-txs" onclick="navTop('v-txs')"><svg viewBox="0 0 24 24"><path d="M4 6h2v2H4zm4 0h12v2H8zM4 11h2v2H4zm4 0h12v2H8zm-4 5h2v2H4zm4 0h12v2H8z"/></svg>Συναλλαγές</button>
@@ -1864,6 +1875,11 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
             <button class="ce-chip" id="ceBlankBtn" onclick="ceBlank()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>Κενός κύκλος</button>
           </div>
         </div>
+      </div>
+      <div class="hidden" id="cePngBg" role="group" aria-label="Φόντο προσωπικού PNG">
+        <span class="ce-bg-title">Φόντο</span>
+        <label class="ce-chip ce-bg-picker"><span class="ce-bg-dot" id="ceBgDot" aria-hidden="true"></span>Παλέτα<input type="color" id="ceBgPick" aria-label="Παλέτα χρωμάτων φόντου PNG" oninput="ceSetBg(this.value)" onchange="ceSetBg(this.value)"></label>
+        <button type="button" class="ce-chip" id="ceBgClear" onclick="ceSetBg(null)" aria-pressed="true"><span class="ce-bg-dot ce-bg-clear" aria-hidden="true"></span>Διάφανο</button>
       </div>
       <div class="ce-colors" id="ceColors" role="group" aria-label="Χρώμα κενού κύκλου"></div>
       <div class="ce-search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg><input id="ceSearch" type="search" placeholder="Αναζήτηση εικονιδίου" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Αναζήτηση εικονιδίου"><button id="ceSearchClr" class="hidden" onclick="ceSearchClear()" aria-label="Εκκαθάριση αναζήτησης"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg></button></div>
@@ -2549,11 +2565,16 @@ function dbDeleteCategory(id){
    Μένουν όλοι οι έλεγχοι: ύπαρξη/τύπος/επίπεδο βασικής κατηγορίας, υποκατηγορίες, διπλό όνομα στο ίδιο επίπεδο. */
 const CAT_FIELDS=['name','color','look','parentId','kind','order'];
 const CAT_FLBL={name:'Όνομα',color:'Χρώμα',look:'Εικόνα / εικονίδιο',parentId:'Βασική κατηγορία',kind:'Τύπος',order:'Σειρά'};
-function catLook(c){ return JSON.stringify(c&&c.image?['img',c.image]:c&&c.icon?['icon',c.icon]:['none']); }
+// Το προαιρετικό imageBg ανήκει στο ίδιο πεδίο σύγκρουσης με την εικόνα.
+function catPng(c){ return !!(c&&typeof c.image==='string'&&c.image.startsWith('data:image/png;base64,')); }
+function catBgValid(s){ return typeof s==='string'&&/^#[0-9a-f]{6}$/i.test(s); }
+function catBg(c){ return catPng(c)&&catBgValid(c.imageBg)?c.imageBg:null; }
+function catSetBg(c,bg){ if(catPng(c)&&catBgValid(bg)) c.imageBg=bg; else delete c.imageBg; }
+function catLook(c){ return JSON.stringify(c&&c.image?['img',c.image,catBg(c)]:c&&c.icon?['icon',c.icon]:['none']); }
 function catFv(c,f){ if(!c) return null; if(f==='look') return catLook(c); const v=c[f]; return v===undefined?null:v; }
 function catSnap(c){ const r={}; for(const f of CAT_FIELDS) r[f]=catFv(c,f); return r; }
 function catLookTxt(v){ let a; try{ a=JSON.parse(v); }catch(e){ a=['none']; }
-  if(a[0]==='img') return 'προσωπική εικόνα';
+  if(a[0]==='img') return 'προσωπική εικόνα'+(a[2]?' με φόντο '+a[2]:String(a[1]).startsWith('data:image/png;')?' χωρίς φόντο':'');
   if(a[0]==='icon'){ const n=typeof iconName==='function'?iconName(a[1]):''; return n?`εικονίδιο «${n}»`:'ενσωματωμένο εικονίδιο'; }
   return 'κενός χρωματιστός κύκλος'; }
 function catMerge(cur,rec,base){
@@ -2562,7 +2583,7 @@ function catMerge(cur,rec,base){
     const mine=catFv(rec,f), was=base[f], theirs=catFv(cur,f);
     if(mine===was) continue;                                   // ο χρήστης δεν το άλλαξε: μένει η αποθηκευμένη τιμή
     if(theirs!==was&&theirs!==mine){ conf.push({f,mine,theirs}); continue; }
-    if(f==='look'){ out.image=rec.image||null; out.icon=rec.image?null:(rec.icon||null); } else out[f]=rec[f];
+    if(f==='look'){ out.image=rec.image||null; out.icon=rec.image?null:(rec.icon||null); catSetBg(out,catBg(rec)); } else out[f]=rec[f];
   }
   return {rec:out,conf};
 }
@@ -2722,7 +2743,10 @@ function icEnsure(ids){
 function icSvg(id){ icEnsure([id]); return `<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#aic-${id}"/></svg>`; }
 function iconHTML(cat,cls=''){
   if(!cat) return `<div class="icon none ${cls}"></div>`;
-  if(cat.image) return `<div class="icon img ${cls}" style="background-image:url('${cat.image}')"></div>`;
+  if(cat.image){
+    const bg=catBg(cat);
+    return `<div class="icon img ${cls}" style="${bg?'background-color:'+bg+';':''}background-image:url('${cat.image}')"></div>`;
+  }
   if(iconIsDrawn(cat.icon)) return `<div class="icon ic ${cls}">${icSvg(cat.icon)}</div>`;
   return `<div class="icon ${cls}" style="background:${hex6(cat.color||'#7f8c8d')}"></div>`;   // κενός χρωματιστός κύκλος
 }
@@ -3725,12 +3749,41 @@ function renderCePreview(){
   $('ceLookName').textContent=look==='img'?'Προσωπική εικόνα':look==='icon'?iconName(ce.icon):'Κενός χρωματιστός κύκλος';
   $('ceBlankBtn').disabled=look==='none';
   $('cePrev').setAttribute('aria-label','Προεπισκόπηση: '+$('ceLookName').textContent);
-  ceMarkSel(); $('cePrev').classList.toggle('busy',!!(ce&&ce._busy));
+  ceRenderColors(); ceMarkSel(); $('cePrev').classList.toggle('busy',!!(ce&&ce._busy));
 }
-// Χρώματα κενού κύκλου: όλα τα χρώματα της Έκδοσης 32 (οι 8 μονόχρωμοι κύκλοι του Fast Budget είναι στη βιβλιοθήκη)
+// Μέχρι την ΑΠΟΘΗΚΕΥΣΗ το χρώμα αλλάζει αποκλειστικά στο πρόχειρο της φόρμας.
+function ceSetBg(bg){
+  if(!catPng(ce)||savingCat||!$('ov-catedit').classList.contains('show')) return;
+  if(bg!==null&&!catBgValid(bg)) return;
+  catSetBg(ce,bg&&bg.toUpperCase());
+  ceMarkColors();
+}
 function ceRenderColors(){
-  if(!$('ceColors').childElementCount)
-    $('ceColors').innerHTML=COLORS.map(col=>`<button data-col="${col}" style="--c:${col}" onclick="ceColor('${col}')" aria-label="Κενός κύκλος, χρώμα ${col}"><span></span></button>`).join('');
+  const png=catPng(ce), bar=$('ceColors'), mode=png?'png':'circle';
+  $('cePngBg').classList.toggle('hidden',!png);
+  bar.parentElement.classList.toggle('ce-has-png',png);
+  if(bar.dataset.mode===mode) return;
+  bar.dataset.mode=mode;
+  bar.setAttribute('aria-label',png?'Χρώμα φόντου PNG':'Χρώμα κενού κύκλου');
+  const cols=png?['#FFFFFF','#000000',...COLORS]:COLORS;
+  bar.innerHTML=cols.map(col=>`<button data-col="${col}" style="--c:${col}" onclick="ceColor('${col}')" aria-label="${png?'Φόντο PNG':'Κενός κύκλος'}, χρώμα ${col}"><span></span></button>`).join('');
+  bar.scrollLeft=0;
+}
+function ceMarkColors(){
+  const png=catPng(ce), bg=catBg(ce);
+  if(png){
+    $('cePrev').style.backgroundColor=bg||'transparent';
+    $('cePrev').setAttribute('aria-label','Προσωπική εικόνα, '+(bg?'φόντο '+bg:'διάφανο φόντο'));
+    $('ceBgClear').setAttribute('aria-pressed',String(!bg));
+    $('ceBgDot').style.background=bg||'';
+    const picker=$('ceBgPick'), val=bg||'#FFFFFF';
+    if(picker.value.toUpperCase()!==val.toUpperCase()) picker.value=val;
+  }
+  const active=png?bg:(!ce.image&&!iconIsDrawn(ce.icon)?ce.color:null);
+  for(const b of $('ceColors').children){
+    const on=b.dataset.col.toUpperCase()===String(active||'').toUpperCase();
+    b.classList.toggle('sel',on); b.setAttribute('aria-pressed',String(on));
+  }
 }
 let ceLibBuilt=false;
 const ceNorm=s=>String(s||'').toLocaleLowerCase('el').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ς/g,'σ');
@@ -3770,12 +3823,12 @@ function ceMarkSel(){
     const on=d.color?(look==='none'&&d.bg===col):(look==='icon'&&ce.icon===d.id);
     b.classList.toggle('sel',on); b.setAttribute('aria-pressed',on?'true':'false');
   }
-  for(const b of $('ceColors').children){ const on=look==='none'&&b.dataset.col.toUpperCase()===col; b.classList.toggle('sel',on); b.setAttribute('aria-pressed',on?'true':'false'); }
+  ceMarkColors();
 }
 // Επιλογή από τη βιβλιοθήκη: ενσωματωμένο εικονίδιο (με το χρώμα του κύκλου του) ή μονόχρωμος κύκλος (κενός κύκλος σε αυτό το χρώμα)
 function ceIcon(id){
   const d=iconDef(id); if(!d||!ce) return;
-  ceCancelImg(); ce.image=null; ce.color=d.bg; ce.icon=d.color?null:d.id; renderCePreview();
+  ceCancelImg(); ce.image=null; delete ce.imageBg; ce.color=d.bg; ce.icon=d.color?null:d.id; renderCePreview();
 }
 function ceAfterSave(rec){
   if(!rec||!iconIsDrawn(rec.icon)) return;
@@ -3797,8 +3850,8 @@ function ceVV(on){ const vv=window.visualViewport, tgt=vv||window;
   if(on){ if(!ceVVon){ ceVVon=true; tgt.addEventListener('resize',ceVVfit); if(vv) vv.addEventListener('scroll',ceVVfit); } ceVVfit(); }
   else if(ceVVon){ ceVVon=false; tgt.removeEventListener('resize',ceVVfit); if(vv) vv.removeEventListener('scroll',ceVVfit); const o=$('ov-catedit'); o.classList.remove('ce-short','ce-wide'); o.style.top=''; o.style.height=''; } }
 function ceHide(){ ceCancelImg(); hideOverlay('ov-catedit'); ceVV(false); }   // ΕΝΑ σημείο κλεισίματος: ακύρωση, απόρριψη, αποθήκευση, διαγραφή αλλού
-function ceColor(col){ceCancelImg();ce.color=col;ce.image=null;ce.icon=null;renderCePreview();}
-function ceRemoveImage(){ceCancelImg();ce.image=null;ce.icon=null;renderCePreview();}
+function ceColor(col){if(catPng(ce)){ceSetBg(col);return;}ceCancelImg();ce.color=col;ce.image=null;ce.icon=null;renderCePreview();}
+function ceRemoveImage(){ceCancelImg();ce.image=null;delete ce.imageBg;ce.icon=null;renderCePreview();}
 function ceBlank(){ ceRemoveImage(); }
 // Έκδοση 32.1: κάθε επιλογή εικόνας έχει δικό της αναγνωριστικό· εφαρμόζεται ΜΟΝΟ η τελευταία, σε ΑΥΤΗ τη φόρμα, όσο είναι ανοιχτή.
 // Νέα επιλογή χρώματος/εικονιδίου/κενού κύκλου, αφαίρεση εικόνας, ακύρωση ή κλείσιμο: τα εκκρεμή αποτελέσματα αγνοούνται.
@@ -3821,7 +3874,7 @@ async function ceImagePicked(input){
   try{ img=await resizeToSquare(f,256); }
   catch(e){ if(live()){ form._busy=0; ceBusyUI(); toast('Δεν ήταν δυνατή η ανάγνωση της εικόνας. Η προηγούμενη επιλογή παραμένει.'); } return; }
   if(!live()) return;   // παλαιότερη επιλογή, άλλη φόρμα ή κλειστή φόρμα: αγνοείται
-  form._busy=0; form.image=img; form.icon=null; renderCePreview(); ceBusyUI();
+  form._busy=0; form.image=img; if(!catPng(form)) delete form.imageBg; form.icon=null; renderCePreview(); ceBusyUI();
 }
 function loadImg(file){
   return new Promise((res,rej)=>{const u=URL.createObjectURL(file);const im=new Image();
@@ -3908,7 +3961,7 @@ async function ceConflict(form,info){
   const nameKeep=keep('name'), colorKeep=keep('color'), lookKeep=keep('look'), parentKeep=keep('parentId');
   if(!nameKeep){ $('ceName').value=cur.name; form.name=cur.name; }
   if(!colorKeep) form.color=cur.color;
-  if(!lookKeep){ form.image=cur.image||null; form.icon=cur.image?null:(cur.icon||null); }
+  if(!lookKeep){ form.image=cur.image||null; form.icon=cur.image?null:(cur.icon||null); catSetBg(form,catBg(cur)); }
   if(!parentKeep) form.parentId=cur.parentId||null;
   form.kind=cur.kind; form.order=cur.order;
   ceKind=(form.parentId&&catById(form.parentId))?'sub':'top'; $('ceParentRow').classList.toggle('hidden',ceKind!=='sub');
@@ -5440,11 +5493,12 @@ function validateBackup(d){
     if(ids.has(c.id))throw new Error(`${n}: διπλό αναγνωριστικό.`);
     if(typeof c.name!=='string'||!c.name.trim())throw new Error(`${n}: λείπει το όνομα.`);
     if(c.image!=null&&(typeof c.image!=='string'||!RE_IMG.test(c.image)))throw new Error(`${n} («${c.name}»): μη έγκυρη εικόνα.`);
+    if(c.imageBg!=null&&(!catPng(c)||!catBgValid(c.imageBg)))throw new Error(`${n} («${c.name}»): μη έγκυρο φόντο PNG.`);
     if(c.color!=null&&(typeof c.color!=='string'||!/^#[0-9a-fA-F]{6}$/.test(c.color)))throw new Error(`${n} («${c.name}»): μη έγκυρο χρώμα.`);
     if(c.parentId!=null&&typeof c.parentId!=='string')throw new Error(`${n} («${c.name}»): μη έγκυρη γονική κατηγορία.`);
     if(c.kind!=null&&c.kind!=='expense'&&c.kind!=='income')throw new Error(`${n} («${c.name}»): άγνωστος τύπος κατηγορίας.`);
     ids.add(c.id);
-    cats.push({id:c.id,name:c.name.trim(),kind:c.kind||'expense',color:c.color||'#7f8c8d',image:c.image||null,parentId:c.parentId||null,order:Number.isFinite(c.order)?c.order:i,...('icon' in c?{icon:(!c.image&&iconIsDrawn(c.icon))?c.icon:null}:{})});   /* 32.1: ίδια σειρά πεδίων με την εγγραφή της dbSaveCategory */
+    cats.push({id:c.id,name:c.name.trim(),kind:c.kind||'expense',color:c.color||'#7f8c8d',image:c.image||null,parentId:c.parentId||null,order:Number.isFinite(c.order)?c.order:i,...('icon' in c?{icon:(!c.image&&iconIsDrawn(c.icon))?c.icon:null}:{}),...(catBg(c)?{imageBg:catBg(c)}:{})});   /* 32.1: ίδια σειρά πεδίων με την εγγραφή της dbSaveCategory */
   });
   for(const c of cats){
     if(!c.parentId)continue;
@@ -7160,7 +7214,7 @@ function csvReportHTML(R){
    · Έκδοση 30.6: ΜΙΑ συνάρτηση επιλογής στόχου (pwaPickTarget) για την ένδειξη ΚΑΙ για το «ΕΝΗΜΕΡΩΣΗ». Μια ελλιπής αναμένουσα έκδοση
      επιλέγεται (για επισκευή πριν την ενεργοποίηση) μόνο όταν δεν υπάρχει άλλος κατάλληλος, πλήρης στόχος.
    · Στην προεπισκόπηση του Claude (ή μέσα σε πλαίσιο) δεν καταχωρίζεται Service Worker. */
-const APP_VERSION='32.3';
+const APP_VERSION='32.4';
 const PWA={inited:false,state:'init',reg:null,info:null,cinfo:null,mismatch:null,updReady:false,later:false,applying:false,expect:null,applyTimer:0,
   reloadPending:false,pendingApply:false,lastCheck:0,updErr:false,checking:false,busy:false,regErr:null,asking:null,askBusy:false,lastAsk:0,src:null,rel:null,viaPrev:false};
 // Ασφαλείς οθόνες (χωρίς φόρμα): οι οθόνες γραφημάτων v-chcat / v-chtime ΔΕΝ περιλαμβάνονται (έχουν προσωρινές ρυθμίσεις)
