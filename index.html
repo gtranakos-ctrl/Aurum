@@ -1077,6 +1077,66 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
 #v-guard .gd-row:active,.gd-act:active{background:var(--gold-soft)}
 #v-guard .appbar h1{white-space:normal;font-size:clamp(16px,5vw,19px)}
 #gd-undo-bar{max-width:calc(100vw - var(--sal) - var(--sar) - 24px)}
+
+/* 32.7 — Η γραμμή ενεργειών μένει έξω από την περιοχή των καρτών. */
+#v-home{overflow:hidden;overscroll-behavior:none}
+#v-home>.content{min-height:0;padding:9px 8px 0;overscroll-behavior:none;overflow-x:hidden;container-type:size}
+#homeCards>.hcard:last-child{margin-bottom:0}
+#v-home .home-actions{flex:none;display:grid;grid-template-columns:minmax(0,1fr) 58px;align-items:center;gap:12px;padding:7px 18px calc(var(--sab) + 6px);background:var(--bg);touch-action:manipulation}
+#v-home #homeCustBtn{margin:0;justify-self:center;max-width:100%;min-width:0;padding-left:clamp(0px,100vw - 338px,70px);overflow-wrap:anywhere}
+#homeCustBtn .pb{flex:none}
+#v-home #fab{position:relative;inset:auto}
+#dial{bottom:calc(var(--sab) + 78px)}
+/* Προσαρμογή του κενού ανάμεσα στις γραμμές μίας μόνο κάρτας συναλλαγών.
+   Στο ελάχιστο ύψος διατηρείται η κύλιση για τις γραμμές που περισσεύουν. */
+@supports (height:1cqh){
+  #homeCards>.hcard:only-child .hlist{--row-fit:clamp(48px,calc((100cqh - 44px) / var(--home-count,1)),58px)}
+  #homeCards>.hcard:only-child .hlist>.tx{padding-block:0;min-height:var(--row-fit)}
+  #homeCards>.hcard:only-child .hlist>.tx .icon{width:min(48px,calc(var(--row-fit) - 5px));height:min(48px,calc(var(--row-fit) - 5px))}
+}
+#catPickList .tx-group{width:100%;text-align:left}
+#catPickList .tx-group .chev{flex:none}
+#catPickList .tx-group[aria-expanded=true] .chev{color:var(--gold)}
+#catPickList .tx-direct .n{color:var(--text2);font-size:14px}
+#catPickList .tx-direct{min-height:48px}
+#catPickList .tx-direct .icon{width:30px;height:30px}
+
+/* Μόνο το πληκτρολόγιο ποσών. */
+#ov-keypad{padding:calc(var(--sat) + 4px) var(--sar) 0 var(--sal);justify-content:center}
+#ov-keypad .sheet{
+  max-width:540px;max-height:100%;overflow:auto;overscroll-behavior:contain;
+  background:linear-gradient(155deg,#272529 0%,#19191d 43%,#131316 100%);
+  border-radius:26px 26px 0 0;box-shadow:0 -16px 48px #0006,inset 0 1px 0 #f6dab24d;
+  padding:0 14px calc(10px + var(--sab))
+}
+#ov-keypad .kp-head{display:flex;align-items:center;gap:14px;padding:14px 6px 12px;border-bottom:1px solid #e6c28a30}
+#ov-keypad .kp-caption{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:.13em}
+#ov-keypad .kp-disp{min-width:0;flex:1;padding:0;white-space:nowrap;line-height:1.2;font-size:clamp(32px,10vw,44px);font-weight:550;letter-spacing:-.025em;overflow-x:auto}
+#ov-keypad .kp-disp.kp-long{font-size:clamp(22px,6.75vw,39px)}
+#ov-keypad .kp{gap:9px;padding:14px 0 12px}
+#ov-keypad .kp button{
+  height:clamp(48px,6.6vh,60px);border-radius:16px;font-variant-numeric:tabular-nums;
+  background:linear-gradient(175deg,#36363d,#29292f);color:#faf9f7;
+  box-shadow:inset 0 1px 0 #ffffff17,inset 0 0 0 1px #ffffff08,0 2px 3px #0004;
+  touch-action:manipulation
+}
+#ov-keypad .kp .kp-fn,#ov-keypad .kp .kp-del{background:#242429;color:var(--gold);box-shadow:inset 0 0 0 1px #e6c28a30}
+#ov-keypad .kp .kp-fn{font-size:30px}
+#ov-keypad .kp button:active{background:#524637;color:#fff4df;box-shadow:inset 0 0 0 1px var(--gold-line);transform:scale(.965)}
+#ov-keypad svg{display:block;width:24px;height:24px;margin:auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#ov-keypad .btn.p{width:100%;height:50px;border-radius:16px;background:linear-gradient(115deg,#f5d9a8,#e6c28a 56%,#dbb477);color:var(--gold-ink);font-weight:650;letter-spacing:.06em;gap:8px;box-shadow:inset 0 1px 0 #ffffff66}
+#ov-keypad .btn.p svg{margin:0;width:21px;height:21px;stroke-width:2.2}
+@media (max-height:540px){
+  #ov-keypad .sheet{padding-bottom:calc(var(--sab) + 4px)}
+  #ov-keypad .kp-head{padding:4px 6px}
+  #ov-keypad .kp-disp,#ov-keypad .kp-disp.kp-long{font-size:26px}
+  #ov-keypad .kp{padding:6px 0;gap:5px 8px}
+  #ov-keypad .kp button,#ov-keypad .btn.p{height:44px;border-radius:12px}
+}
+#catPickList .tx-choice{width:100%;text-align:left}
+#catPickList .tx-choice.sub{width:calc(100% - 30px)}
+#catPickList :is(.tx-group,.tx-choice) .n{overflow-wrap:anywhere;min-width:0}
+#v-home>.content.home-still{overflow-y:hidden;touch-action:pan-x pinch-zoom}
 </style>
 </head>
 <body>
@@ -1092,9 +1152,11 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
     <div class="memwarn hidden" id="memWarn">Η αποθήκευση δεν είναι διαθέσιμη σε αυτή την προβολή. Μπορείς να δοκιμάσεις κανονικά, αλλά οι αλλαγές θα χαθούν όταν κλείσει η σελίδα.</div>
     <div class="card hidden" id="gd-rem"><div class="gd-muted">Ώρα να αποθηκεύσεις ένα αντίγραφο JSON στα Αρχεία ή στο iCloud Drive.</div><div><button onclick="openBackupPage()">Αντίγραφα</button><button onclick="gdMark()">Το αποθήκευσα</button></div></div>
     <div id="homeCards"></div>
-    <button class="hcust" id="homeCustBtn" onclick="openHomeCust()"><span class="pb"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"/></svg></span><span>Προσαρμογή σελίδων</span></button>
   </div>
-  <button class="fab" id="fab" onclick="toggleDial()" aria-label="Προσθήκη"><svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg></button>
+  <div class="home-actions">
+    <button class="hcust" id="homeCustBtn" onclick="openHomeCust()"><span class="pb"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"/></svg></span><span>Προσαρμογή σελίδων</span></button>
+    <button class="fab" id="fab" onclick="toggleDial()" aria-label="Προσθήκη"><svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg></button>
+  </div>
 </section>
 <div class="scrim" id="dialScrim" onclick="toggleDial(false)"></div>
 <div class="dial" id="dial">
@@ -1657,7 +1719,7 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
     <div class="card">
       <button class="pref" id="stHelp" onclick="openHomeHelp()"><svg viewBox="0 0 24 24"><path d="M11 18h2v-2h-2zm1-16a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm0-14a4 4 0 0 0-4 4h2a2 2 0 1 1 4 0c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4z"/></svg><div><div class="t">Βοήθεια</div><div class="d">Προσαρμογή της Επισκόπησης και προσθήκη συναλλαγών.</div></div></button>
       <button class="pref" id="stOffline" onclick="openOfflinePage()"><svg viewBox="0 0 24 24"><path d="M19.4 10A7.5 7.5 0 0 0 5.4 8 6 6 0 0 0 6 20h13a5 5 0 0 0 .4-10zM19 18H6a4 4 0 0 1-.4-8l1.1-.1.5-1A5.5 5.5 0 0 1 17.5 10l.3 1.5 1.5.1A3 3 0 0 1 19 18zm-8.5-2.2-3-3 1.4-1.4 1.6 1.6 4.6-4.6 1.4 1.4z"/></svg><div><div class="t">Λειτουργία χωρίς σύνδεση</div><div class="d">Κατάσταση προετοιμασίας και ενημερώσεις της εφαρμογής.</div></div></button>
-      <div class="pref" style="cursor:default"><svg viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/></svg><div><div class="t">Έκδοση</div><div class="d" id="verInfo">32.6 (20-12-2026)</div></div></div>
+      <div class="pref" style="cursor:default"><svg viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/></svg><div><div class="t">Έκδοση</div><div class="d" id="verInfo">32.7 (20-12-2026)</div></div></div>
     </div>
   </div>
 </section>
@@ -1893,7 +1955,7 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
 <!-- ======== ΣΥΡΤΑΡΙ ======== -->
 <div class="dscrim" id="dscrim" onclick="closeDrawer()"></div>
 <nav class="drawer" id="drawer">
-  <div class="drawer-h"><img class="dh-icon" src="apple-touch-icon.png" width="44" height="44" alt="" draggable="false"><div class="dh-t"><span class="dh-name">Aurum</span><small>Έκδοση 32.6</small></div></div>
+  <div class="drawer-h"><img class="dh-icon" src="apple-touch-icon.png" width="44" height="44" alt="" draggable="false"><div class="dh-t"><span class="dh-name">Aurum</span><small>Έκδοση 32.7</small></div></div>
   <button class="dr on" data-v="v-home" onclick="navTop('v-home')"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg>Επισκόπηση</button>
   <button class="dr" data-v="v-summary" onclick="navTop('v-summary')"><svg viewBox="0 0 24 24"><path d="M3 5h18v2H3zm0 6h18v2H3zm0 6h18v2H3z"/></svg>Σύνοψη</button>
   <button class="dr" data-v="v-txs" onclick="navTop('v-txs')"><svg viewBox="0 0 24 24"><path d="M4 6h2v2H4zm4 0h12v2H8zM4 11h2v2H4zm4 0h12v2H8zm-4 5h2v2H4zm4 0h12v2H8z"/></svg>Συναλλαγές</button>
@@ -2042,14 +2104,14 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
 <!-- ======== ΠΛΗΚΤΡΟΛΟΓΙΟ ΑΞΙΑΣ ======== -->
 <div class="overlay bottom" id="ov-keypad" onclick="if(event.target===this)keypadOk()">
   <div class="sheet">
-    <div class="kp-disp" id="kpDisp">0</div>
+    <div class="kp-head"><span class="kp-caption">ΠΟΣΟ</span><div class="kp-disp" id="kpDisp" aria-live="polite">0</div></div>
     <div class="kp">
       <button onclick="kp('1')">1</button><button onclick="kp('2')">2</button><button onclick="kp('3')">3</button>
       <button onclick="kp('4')">4</button><button onclick="kp('5')">5</button><button onclick="kp('6')">6</button>
       <button onclick="kp('7')">7</button><button onclick="kp('8')">8</button><button onclick="kp('9')">9</button>
-      <button class="kp-fn" onclick="kp(',')" aria-label="Υποδιαστολή">,</button><button onclick="kp('0')">0</button><button class="kp-del" onclick="kp('del')" aria-label="Διαγραφή">⌫</button>
+      <button class="kp-fn" onclick="kp(',')" aria-label="Υποδιαστολή">,</button><button onclick="kp('0')">0</button><button class="kp-del" onclick="kp('del')" aria-label="Διαγραφή"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-7-7zM11 9l6 6m0-6-6 6"/></svg></button>
     </div>
-    <div style="padding:0 12px 12px"><button class="btn p" style="width:100%" onclick="keypadOk()">✓</button></div>
+    <button class="btn p" onclick="keypadOk()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>ΕΠΙΒΕΒΑΙΩΣΗ</button>
   </div>
 </div>
 
@@ -3368,9 +3430,19 @@ function homeCard(id){
   if(id==='tx1'||id==='tx2'){
     const cfg=PREFS[HOME_KEY[id]], list=homeCardTxs(cfg);
     const multi=new Set(list.map(txCode)).size>1;   // διαφορετικά νομίσματα στην ίδια κάρτα → πάντα κωδικός
-    return homeWrap(id,homeCardTitle(cfg),`<div class="hlist">${list.length?list.map(t=>txRow(t,0,true,multi)).join(''):`<div class="empty">${homeEmptyText(cfg)}</div>`}</div>`);
+    return homeWrap(id,homeCardTitle(cfg),`<div class="hlist" style="--home-count:${list.length||1}">${list.length?list.map(t=>txRow(t,0,true,multi)).join(''):`<div class="empty">${homeEmptyText(cfg)}</div>`}</div>`);
   }
   return ({summary:hcSummary,accounts:hcAccounts,charts7:hcCharts7,balance:hcBalance,budgets:hcBudgets,balanceCur:hcBalanceCur})[id]();
+}
+/* Στατική περιοχή όταν χωρούν όλα. Μόνο το εσωτερικό επιτρέπεται
+   να κυλά αν προστεθούν κάρτες ή μικρύνει το διαθέσιμο ύψος. */
+function homeFitScroll(panel){
+  panel.classList.toggle('home-still',panel.clientHeight>0 && panel.scrollHeight<=panel.clientHeight);
+}
+if(typeof ResizeObserver==='function'){
+  const panel=$('homeCards').closest('.content');
+  const fit=new ResizeObserver(()=>homeFitScroll(panel));
+  for(const node of [panel,$('homeCards'),$('gd-rem'),$('memWarn')]) fit.observe(node);
 }
 function renderHome(){
   applyHomeColor();
@@ -3830,11 +3902,16 @@ async function saveExpense(){
 /* ---------- Πληκτρολόγιο αξίας ---------- */
 let kpBuf='', kpTarget='expense';
 const kpStart=c=>c>0?(c/100).toFixed(2).replace('.',',').replace(/,00$/,''):'';
+function kpDisplay(){
+  const el=$('kpDisp');
+  el.textContent=kpBuf||'0';
+  el.classList.toggle('kp-long',kpBuf.length>8);
+}
 function openKeypad(){
   if(!formOnTop())return;
   document.activeElement&&document.activeElement.blur();
   kpTarget='expense'; kpBuf=kpStart(draft.amount);
-  $('kpDisp').textContent=kpBuf||'0'; showOverlay('ov-keypad');
+  kpDisplay(); showOverlay('ov-keypad');
 }
 function kp(k){
   if(k==='del')kpBuf=kpBuf.slice(0,-1);
@@ -3845,7 +3922,7 @@ function kp(k){
     if(parts[0].length>=9&&parts.length===1)return;
     kpBuf=(kpBuf==='0'?'':kpBuf)+k;
   }
-  $('kpDisp').textContent=kpBuf||'0';
+  kpDisplay();
 }
 function keypadOk(){
   const [i,d='']=(kpBuf||'0').split(',');
@@ -3951,6 +4028,8 @@ function openCatPicker(){
   if(!formOnTop())return;
   document.activeElement&&document.activeElement.blur();
   $('catPickFoot').classList.add('hidden');
+  txGroups.clear();
+  $('catPickList').scrollTop=0;
   pickMode='expense'; pickKind=draft.type||'expense'; $('catPickTitle').textContent='Επιλογή κατηγορίας'; $('catPickMgr').classList.remove('hidden');
   $('catPickHead').className='dlg-h'+(pickKind==='income'?' inc':'');
   $('catSearch').value='';$('catSearchBox').classList.remove('show');
@@ -3989,8 +4068,52 @@ function multiPickOk(){
 }
 function toggleCatSearch(){const b=$('catSearchBox');b.classList.toggle('show');if(b.classList.contains('show'))$('catSearch').focus();else{$('catSearch').value='';renderCatPicker();}}
 const CHEV='<svg viewBox="0 0 24 24"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg>';
+/* Οι φόρμες εσόδων και εξόδων μοιράζονται τον ίδιο επιλογέα. */
+const txGroups=new Set();
+function renderTxPicker(q){
+  const list=$('catPickList'), cats=sortedCats().filter(c=>kindOf(c)===pickKind);
+  const match=c=>!q||c.name.toLocaleLowerCase('el').includes(q);
+  const item=(c,sub=false,direct=false)=>`<button type="button" class="cat tx-choice${sub?' sub':''}${direct?' tx-direct':''}" onclick="pickCat('${c.id}')">${iconHTML(c,'sm')}<span class="n">${direct?'Χωρίς υποκατηγορία · ':''}${esc(c.name)}</span></button>`;
+  let html='';
+  for(const c of cats){
+    if(c.parentId&&catById(c.parentId)) continue;
+    const subs=cats.filter(s=>s.parentId===c.id);
+    if(!match(c)){
+      for(const s of subs) if(match(s)) html+=item(s);
+      continue;
+    }
+    if(!subs.length){html+=item(c);continue;}
+    const open=txGroups.has(c.id);
+    html+=`<button type="button" class="cat tx-group" aria-expanded="${open}" data-group="${c.id}" onclick="txToggleGroup(this.dataset.group)">${iconHTML(c,'sm')}<span class="n">${esc(c.name)}</span><span class="chev${open?' open':''}" aria-hidden="true">${CHEV}</span></button>`;
+    if(open){
+      for(const s of subs) html+=item(s,true);
+      html+=item(c,true,true);
+    }else if(q){
+      for(const s of subs) if(match(s)) html+=item(s,true);
+    }
+  }
+  list.innerHTML=html||'<div class="empty">Δεν υπάρχουν κατηγορίες.<br>Πάτησε «Διαχείριση κατηγοριών».</div>';
+}
+function txToggleGroup(id){
+  if(pickMode!=='expense'||!formOnTop())return;
+  const list=$('catPickList'), y=list.scrollTop, open=!txGroups.has(id);
+  if(open)txGroups.add(id);else txGroups.delete(id);
+  renderCatPicker();
+  list.scrollTop=y;
+  const head=Array.from(list.querySelectorAll('[data-group]')).find(el=>el.dataset.group===id);
+  if(!head)return;
+  head.focus({preventScroll:true});
+  if(!open)return;
+  // Αποκάλυψη των επιλογών κοντά στο κάτω άκρο, με τον τίτλο ορατό.
+  let last=head;
+  while(last.nextElementSibling?.classList.contains('sub')) last=last.nextElementSibling;
+  const box=list.getBoundingClientRect();
+  const extra=last.getBoundingClientRect().bottom-box.bottom;
+  if(extra>0)list.scrollTop+=Math.min(extra,Math.max(0,head.getBoundingClientRect().top-box.top));
+}
 function renderCatPicker(){
   const q=$('catSearch').value.trim().toLocaleLowerCase('el');
+  if(pickMode==='expense'){renderTxPicker(q);return;}
   let h='';
   if(pickMode==='parent'){
     const list=topCats(pickKind).filter(c=>c.id!==(ce&&ce.id)&&(!q||c.name.toLocaleLowerCase('el').includes(q)));
@@ -4585,8 +4708,14 @@ function applyPageColor(){
   const r=document.documentElement.style; r.setProperty('--sumc',bg); r.setProperty('--sumfg',fg); r.setProperty('--sumfg-dim',dim);
   const cb=PREFS.calColor||'#AB1C4C'; r.setProperty('--calc',cb); r.setProperty('--calfg',readableOn(cb));   // Ημερολόγιο: χωριστό χρώμα σελίδας
 }
+function scSyncRange(){
+  if(sc.preset==='custom')return;
+  const today=todayISO(), r=presetRange(sc.preset,today);
+  if(!r)return;
+  sc.from=r[0]; sc.to=(sc.preset==='thisMonth'||sc.preset==='thisYear')?today:r[1];
+}
 function openSummary(){
-  if(!sc.from){ [sc.from,sc.to]=presetRange(sc.preset); }
+  scSyncRange();
   applyPageColor(); renderSummary(); go('v-summary');
 }
 function sumTabGo(t){ sumTab=t; renderSummary(); }
@@ -4667,6 +4796,7 @@ function cmpHTML(cur,prev,code,multi=false){ // «-15,32% (-148,45€)» · χω
 }
 function curList(...maps){ const set=new Set(); for(const m of maps) if(m) for(const k of m.keys()) set.add(k); const dc=PREFS.currency; return [...set].sort((x,y)=>x===dc?-1:y===dc?1:x.localeCompare(y)); }
 function renderSumCats(){
+  scSyncRange();
   const el=$('sumCats');
   const acc=sc.acc?accById(sc.acc):null; if(sc.acc&&!acc) sc.acc=null;
   const [pf,pt]=prevRange(sc.preset,sc.from,sc.to);
@@ -4701,7 +4831,7 @@ function renderSumCats(){
   });
 }
 function toggleScExp(id){ scExp.has(id)?scExp.delete(id):scExp.add(id); renderSumCats(); }
-function scPreset(v){ sc.preset=v; const r=presetRange(v); if(r)[sc.from,sc.to]=r; renderSumCats(); }
+function scPreset(v){ sc.preset=v; renderSumCats(); }
 function scPickDate(which){
   openDateWheel(sc[which],iso=>{
     const nf=which==='from'?iso:sc.from, nt=which==='to'?iso:sc.to;
@@ -5038,7 +5168,7 @@ async function bdImagePicked(input){
 }
 function bdDurChange(){ bd.duration=$('bdDur').value; renderBudgetForm(); }
 function bdPickCat(){ if(bd.kind==='all')return; openBudgetCatPicker(bd.kind==='multi'); }
-function bdKeypad(){ document.activeElement&&document.activeElement.blur(); kpTarget='budget'; kpBuf=kpStart(bd.amount); $('kpDisp').textContent=kpBuf||'0'; showOverlay('ov-keypad'); }
+function bdKeypad(){ document.activeElement&&document.activeElement.blur(); kpTarget='budget'; kpBuf=kpStart(bd.amount); kpDisplay(); showOverlay('ov-keypad'); }
 function bdPickDate(which){
   const min=which==='end'?bd.start:null;
   openCal(which==='end'?'Ημερομηνία λήξης':'Από',bd[which]||(which==='end'?bd.start:todayISO()),min,iso=>{
@@ -5696,6 +5826,7 @@ function fitDcalAmounts(){
 let lastToday=todayISO();
 function checkDayChange(){
   const t=todayISO(); if(t===lastToday) return; gdRender(); const old=lastToday; lastToday=t;
+  if(stack.includes('v-summary')&&sumTab==='cat'&&sc.preset!=='custom') renderSumCats();
   snapSchedule(0);   // νέα ημέρα → νέο ημερήσιο αντίγραφο
   if(dcal.sel===old&&dcal.y===+old.slice(0,4)&&dcal.m===+old.slice(5,7)-1){ dcal.sel=t; dcal.y=+t.slice(0,4); dcal.m=+t.slice(5,7)-1; }
   if(stack.includes('v-calendar')) renderDcal();   // καμία αλλαγή σε ανοιχτή φόρμα
@@ -7608,7 +7739,7 @@ function csvReportHTML(R){
    · Έκδοση 30.6: ΜΙΑ συνάρτηση επιλογής στόχου (pwaPickTarget) για την ένδειξη ΚΑΙ για το «ΕΝΗΜΕΡΩΣΗ». Μια ελλιπής αναμένουσα έκδοση
      επιλέγεται (για επισκευή πριν την ενεργοποίηση) μόνο όταν δεν υπάρχει άλλος κατάλληλος, πλήρης στόχος.
    · Στην προεπισκόπηση του Claude (ή μέσα σε πλαίσιο) δεν καταχωρίζεται Service Worker. */
-const APP_VERSION='32.6';
+const APP_VERSION='32.7';
 const PWA={inited:false,state:'init',reg:null,info:null,cinfo:null,mismatch:null,updReady:false,later:false,applying:false,expect:null,applyTimer:0,
   reloadPending:false,pendingApply:false,lastCheck:0,updErr:false,checking:false,busy:false,regErr:null,asking:null,askBusy:false,lastAsk:0,src:null,rel:null,viaPrev:false};
 // Ασφαλείς οθόνες (χωρίς φόρμα): οι οθόνες γραφημάτων v-chcat / v-chtime ΔΕΝ περιλαμβάνονται (έχουν προσωρινές ρυθμίσεις)
