@@ -1050,6 +1050,33 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
 #ov-catedit.ce-wide .dlg-t,#ov-catedit.ce-wide .dlg-f{grid-column:1/-1}
 #ov-catedit.ce-wide .ce-top{grid-column:1;grid-row:2;max-height:none;min-height:0}
 #ov-catedit.ce-wide .ce-lib{grid-column:2;grid-row:2;border-top:0;border-left:1px solid var(--line);min-height:0;margin:0}
+#v-guard .gd-row{justify-content:space-between;border-bottom:1px solid var(--hair);gap:12px}
+#v-guard .gd-row>div{min-width:0;flex:1}
+#v-guard .gd-row .d{line-height:1.42;margin-top:5px}
+#v-guard .gd-row .tgl{pointer-events:none}
+.gd-period{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:10px 16px 0;gap:6px}
+#gd-days{border:1px solid var(--gold-line);background:var(--surface);color:var(--gold);font:inherit;border-radius:12px;padding:8px;max-width:100%;min-height:44px}
+.gd-act{display:block;color:var(--gold);font-weight:600;min-height:48px;width:100%;padding:12px 16px;text-align:left;overflow-wrap:anywhere}
+.gd-act+.gd-act,.gd-act+.gd-muted,.gd-muted+.gd-act{border-top:1px solid var(--hair)}
+.gd-muted{font-size:14px;color:var(--text2);line-height:1.46;padding:10px 16px 14px;white-space:pre-line;overflow-wrap:anywhere}
+#gd-clear{color:var(--neg,#ff817a)}
+#gd-undo-bar{position:fixed;z-index:42;bottom:calc(16px + var(--sab));left:50%;transform:translateX(-50%);width:min(420px,86vw);display:flex;align-items:center;gap:6px;justify-content:space-between;padding:6px 6px 6px 15px;border-radius:18px;border:1px solid var(--gold-line);background:var(--dlg);box-shadow:var(--shadow-2);color:var(--text);font-size:14px}
+#gd-undo-bar button{color:var(--gold);min-height:46px;font-weight:650;padding:0 10px}
+#gd-rem{border:1px solid var(--gold-line);margin:10px 0;background:var(--gold-soft)}
+#gd-rem .gd-muted{color:var(--text);padding-bottom:8px}
+#gd-rem>div:last-child{display:flex;gap:6px;flex-wrap:wrap;padding:0 8px 4px}
+#gd-rem button{color:var(--gold);min-height:44px;padding:5px 8px;font-size:15px;font-weight:600}
+#cfText.gd-lines{white-space:pre-line;text-align:left;font-weight:400;font-size:15.5px;line-height:1.48}
+.gd-edits summary{font-weight:600;color:var(--gold);padding:15px 16px;cursor:pointer}
+.gd-edits article{border-top:1px solid var(--hair);padding:12px 16px;overflow-wrap:anywhere;font-size:15px;line-height:1.45;white-space:pre-wrap}
+.gd-edits time{display:block;color:var(--text2);font-size:13px;margin-bottom:6px}
+.gd-edits strong{color:var(--gold);font-weight:600}
+#gd-msg{min-width:0;line-height:1.35;overflow-wrap:anywhere}
+#gd-undo-bar button{flex-shrink:0}
+#v-guard .gd-row .d{font-size:14px;color:var(--text2)}
+#v-guard .gd-row:active,.gd-act:active{background:var(--gold-soft)}
+#v-guard .appbar h1{white-space:normal;font-size:clamp(16px,5vw,19px)}
+#gd-undo-bar{max-width:calc(100vw - var(--sal) - var(--sar) - 24px)}
 </style>
 </head>
 <body>
@@ -1063,6 +1090,7 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
   </div>
   <div class="content">
     <div class="memwarn hidden" id="memWarn">Η αποθήκευση δεν είναι διαθέσιμη σε αυτή την προβολή. Μπορείς να δοκιμάσεις κανονικά, αλλά οι αλλαγές θα χαθούν όταν κλείσει η σελίδα.</div>
+    <div class="card hidden" id="gd-rem"><div class="gd-muted">Ώρα να αποθηκεύσεις ένα αντίγραφο JSON στα Αρχεία ή στο iCloud Drive.</div><div><button onclick="openBackupPage()">Αντίγραφα</button><button onclick="gdMark()">Το αποθήκευσα</button></div></div>
     <div id="homeCards"></div>
     <button class="hcust" id="homeCustBtn" onclick="openHomeCust()"><span class="pb"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"/></svg></span><span>Προσαρμογή σελίδων</span></button>
   </div>
@@ -1621,6 +1649,7 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
     <div class="sh">Γενικές ρυθμίσεις</div>
     <div class="card">
       <button class="pref" id="stBackup" onclick="openBackupPage()"><svg viewBox="0 0 24 24"><path d="M19.4 10A7.5 7.5 0 0 0 5.4 8 6 6 0 0 0 6 20h13a5 5 0 0 0 .4-10zM19 18H6a4 4 0 0 1-.4-8l1.1-.1.5-1A5.5 5.5 0 0 1 17.5 10l.3 1.5 1.5.1A3 3 0 0 1 19 18zm-8-1h2v-4h3l-4-4-4 4h3z"/></svg><div><div class="t">Αντίγραφο ασφαλείας</div><div class="d">Αποφύγετε την απώλεια δεδομένων.</div></div></button>
+      <button class="pref" id="stGuard" onclick="gdOpen()"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" d="M12 2 3.8 5v6c0 5 4 9 8.2 11 4.2-2 8.2-6 8.2-11V5zM8 12l2.5 2.5L16 9"/></svg><div><div class="t">Προστασία δεδομένων</div><div class="d">Αναίρεση, διπλές εγγραφές, ιστορικό και έλεγχοι.</div></div></button>
       <button class="pref" id="stCsv" onclick="openCsvImport()"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm4 18H6V4h7v5h5zm-6-1 4-4h-3v-4h-2v4H8z"/></svg><div><div class="t">Εισαγωγή συναλλαγών</div><div class="d">Εισαγωγή συναλλαγών από αρχείο CSV του Fast Budget.</div></div></button>
       <button class="pref dis" onclick="soon()"><svg viewBox="0 0 24 24"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6v-5c0-3.1-1.6-5.6-4.5-6.3V4a1.5 1.5 0 0 0-3 0v.7C7.6 5.4 6 7.9 6 11v5l-2 2v1h16v-1zm-2 1H8v-6c0-2.5 1.5-4.5 4-4.5s4 2 4 4.5zM7.6 2.1 6.2.7A10.4 10.4 0 0 0 2 8.5h2a8.4 8.4 0 0 1 3.6-6.4zM20 8.5h2a10.4 10.4 0 0 0-4.2-7.8l-1.4 1.4A8.4 8.4 0 0 1 20 8.5z"/></svg><div><div class="t">Υπενθύμιση</div><div class="d">Ποτέ μην ξεχνάτε να προσθέτετε τις καθημερινές συναλλαγές σας.</div></div></button>
     </div>
@@ -1628,7 +1657,7 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
     <div class="card">
       <button class="pref" id="stHelp" onclick="openHomeHelp()"><svg viewBox="0 0 24 24"><path d="M11 18h2v-2h-2zm1-16a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm0-14a4 4 0 0 0-4 4h2a2 2 0 1 1 4 0c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4z"/></svg><div><div class="t">Βοήθεια</div><div class="d">Προσαρμογή της Επισκόπησης και προσθήκη συναλλαγών.</div></div></button>
       <button class="pref" id="stOffline" onclick="openOfflinePage()"><svg viewBox="0 0 24 24"><path d="M19.4 10A7.5 7.5 0 0 0 5.4 8 6 6 0 0 0 6 20h13a5 5 0 0 0 .4-10zM19 18H6a4 4 0 0 1-.4-8l1.1-.1.5-1A5.5 5.5 0 0 1 17.5 10l.3 1.5 1.5.1A3 3 0 0 1 19 18zm-8.5-2.2-3-3 1.4-1.4 1.6 1.6 4.6-4.6 1.4 1.4z"/></svg><div><div class="t">Λειτουργία χωρίς σύνδεση</div><div class="d">Κατάσταση προετοιμασίας και ενημερώσεις της εφαρμογής.</div></div></button>
-      <div class="pref" style="cursor:default"><svg viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/></svg><div><div class="t">Έκδοση</div><div class="d" id="verInfo">32.5 (20-12-2026)</div></div></div>
+      <div class="pref" style="cursor:default"><svg viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/></svg><div><div class="t">Έκδοση</div><div class="d" id="verInfo">32.6 (20-12-2026)</div></div></div>
     </div>
   </div>
 </section>
@@ -1654,6 +1683,44 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
 </section>
 
 <!-- ======== ΑΝΤΙΓΡΑΦΟ ΑΣΦΑΛΕΙΑΣ ======== -->
+<section class="view" id="v-guard">
+  <div class="appbar blue">
+    <button class="ib" onclick="back()" aria-label="Πίσω"><svg viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg></button>
+    <h1>Προστασία δεδομένων</h1>
+  </div>
+  <div class="content">
+    <div class="sh">Συναλλαγές</div>
+    <div class="card">
+      <button class="pref gd-row" role="switch" aria-checked="false" id="gd-undo" onclick="gdSet('undo')">
+        <div><div class="t">Αναίρεση διαγραφής</div><div class="d">Για 15 δευτερόλεπτα μετά τη διαγραφή, όσο μένει ανοιχτή η εφαρμογή.</div></div><span class="tgl"></span>
+      </button>
+      <button class="pref gd-row" role="switch" aria-checked="false" id="gd-warn" onclick="gdSet('warn')">
+        <div><div class="t">Πιθανή διπλοκαταχώριση</div><div class="d">Ειδοποίηση για ίδιο ποσό, τύπο και κατηγορία την ίδια μέρα στον ίδιο λογαριασμό.</div></div><span class="tgl"></span>
+      </button>
+      <button class="pref gd-row" role="switch" aria-checked="false" id="gd-log" onclick="gdSet('log')">
+        <div><div class="t">Ιστορικό αλλαγών</div><div class="d">Οι τελευταίες 200 επεξεργασίες συνολικά. Άνοιξε μια συναλλαγή για να δεις τις αλλαγές της.</div></div><span class="tgl"></span>
+      </button>
+      <button class="gd-act hidden" id="gd-clear" onclick="gdClear()">Εκκαθάριση ιστορικού</button>
+    </div>
+    <div class="bk-note">Οι επιλογές και το ιστορικό μένουν μόνο στη συγκεκριμένη εγκατάσταση και δεν περιλαμβάνονται στο JSON. Η επαναφορά βάσης καθαρίζει το ιστορικό.</div>
+    <div class="sh">Αντίγραφο εκτός συσκευής</div>
+    <div class="card">
+      <div class="gd-period"><label for="gd-days">Υπενθύμιση</label>
+        <select id="gd-days" onchange="gdSet('days',Number(this.value))"><option value="0">Ανενεργή</option><option value="7">Κάθε 7 ημέρες</option><option value="14">Κάθε 14 ημέρες</option><option value="30">Κάθε 30 ημέρες</option></select>
+      </div>
+      <div id="gd-next" class="gd-muted" role="status"></div>
+      <button class="gd-act" onclick="openBackupPage()">Άνοιγμα αντιγράφων ασφαλείας</button>
+      <button class="gd-act hidden" id="gd-done" onclick="gdMark()">Αποθήκευσα αντίγραφο</button>
+    </div>
+    <div class="bk-note">Η υπενθύμιση εμφανίζεται στην Επισκόπηση. Επίλεξε «Αποθήκευσα αντίγραφο» αφού ελέγξεις το αρχείο στα Αρχεία ή στο iCloud Drive.</div>
+    <div class="sh">Έλεγχος δεδομένων</div>
+    <div class="card">
+      <button class="gd-act" id="gd-scan" onclick="gdScan()">Έλεγχος ακεραιότητας</button>
+      <div class="gd-muted" id="gd-result" role="status">Ο έλεγχος διαβάζει τα δεδομένα και τις εικόνες χωρίς να κάνει αλλαγές.</div>
+    </div>
+  </div>
+</section>
+
 <section class="view" id="v-backup">
   <div class="appbar blue">
     <button class="ib" onclick="back()" aria-label="Πίσω"><svg viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg></button>
@@ -1826,7 +1893,7 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
 <!-- ======== ΣΥΡΤΑΡΙ ======== -->
 <div class="dscrim" id="dscrim" onclick="closeDrawer()"></div>
 <nav class="drawer" id="drawer">
-  <div class="drawer-h"><img class="dh-icon" src="apple-touch-icon.png" width="44" height="44" alt="" draggable="false"><div class="dh-t"><span class="dh-name">Aurum</span><small>Έκδοση 32.5</small></div></div>
+  <div class="drawer-h"><img class="dh-icon" src="apple-touch-icon.png" width="44" height="44" alt="" draggable="false"><div class="dh-t"><span class="dh-name">Aurum</span><small>Έκδοση 32.6</small></div></div>
   <button class="dr on" data-v="v-home" onclick="navTop('v-home')"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg>Επισκόπηση</button>
   <button class="dr" data-v="v-summary" onclick="navTop('v-summary')"><svg viewBox="0 0 24 24"><path d="M3 5h18v2H3zm0 6h18v2H3zm0 6h18v2H3z"/></svg>Σύνοψη</button>
   <button class="dr" data-v="v-txs" onclick="navTop('v-txs')"><svg viewBox="0 0 24 24"><path d="M4 6h2v2H4zm4 0h12v2H8zM4 11h2v2H4zm4 0h12v2H8zm-4 5h2v2H4zm4 0h12v2H8z"/></svg>Συναλλαγές</button>
@@ -2005,6 +2072,7 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
   </div>
 </div>
 
+<div class="hidden" id="gd-undo-bar" role="status"><span id="gd-msg"></span><button id="gd-back" onclick="gdUndo()">ΑΝΑΙΡΕΣΗ</button></div>
 <div class="toast" id="toast"></div>
 <div class="upd" id="updBar" role="status"><div class="upd-t">Υπάρχει διαθέσιμη νέα έκδοση της εφαρμογής.</div><div class="upd-b"><button id="updLater" onclick="pwaLater()">ΑΡΓΟΤΕΡΑ</button><button id="updGo" onclick="pwaApply()">ΕΝΗΜΕΡΩΣΗ</button></div></div>
 
@@ -2352,39 +2420,319 @@ function mgRebuild(cur,mine,base,groups,conf){
 }
 // 32.3: exp = {id,cur} λογαριασμός/νόμισμα που επιβεβαίωσε ο χρήστης· αν ο λογαριασμός της εγγραφής είναι αυτός και το νόμισμά του άλλαξε → CUR_CHANGED
 function txCurCheck(r,acc,exp){ return exp&&acc&&r.accountId===exp.id&&acc.currency!==exp.cur ? {id:acc.id,name:acc.name,from:exp.cur,to:acc.currency} : null; }
-function dbSaveTx(rec,isEdit=false,base=null,exp=null){
-  if(MEM){
-    if(isEdit&&!MEM.transactions.has(rec.id)) return Promise.reject(codeErr('GONE'));
-    let r=rec;
-    if(isEdit&&base){ const cur=MEM.transactions.get(rec.id), m=mgMerge(cur,rec,base,TX_GROUPS); if(m.conf.length) return Promise.reject(codeErr('CONFLICT',{conf:m.conf,cur:structuredClone(cur)})); r=m.rec; }
-    const code=txCheck(r,MEM.categories.get(r.categoryId),MEM.accounts.get(r.accountId));
-    if(code) return Promise.reject(codeErr(code));
-    { const cc=txCurCheck(r,MEM.accounts.get(r.accountId),exp); if(cc) return Promise.reject(codeErr('CUR_CHANGED',cc)); }
-    MEM.transactions.set(r.id,structuredClone(r)); return Promise.resolve(structuredClone(r));
-  }
-  return new Promise((res,rej)=>{
-    let t, code=null, info, saved=null;
-    try{ t=db.transaction(STORES,'readwrite'); }catch(e){ rej(e); return; }
-    t.oncomplete=()=>{ bcPost(); res(saved); };
-    t.onabort=()=>rej(code?codeErr(code,info):(t.error||new Error('abort')));
-    const gx=t.objectStore('transactions').get(rec.id);
-    gx.onsuccess=()=>{
-      if(isEdit&&!gx.result){ code='GONE'; t.abort(); return; }
-      let r=rec;   // 32.2: σύγκριση αρχικής / αλλαγών χρήστη / τρέχουσας αποθηκευμένης στην ΙΔΙΑ συναλλαγή
-      if(isEdit&&base){ const m=mgMerge(gx.result,rec,base,TX_GROUPS); if(m.conf.length){ code='CONFLICT'; info={conf:m.conf,cur:structuredClone(gx.result)}; t.abort(); return; } r=m.rec; }
-      const g=t.objectStore('categories').get(r.categoryId);
-      g.onsuccess=()=>{
-        const ga=t.objectStore('accounts').get(r.accountId);
-        ga.onsuccess=()=>{
-          code=txCheck(r,g.result,ga.result);
-          if(code){ t.abort(); return; }
-          const cc=txCurCheck(r,ga.result,exp); if(cc){ code='CUR_CHANGED'; info=cc; t.abort(); return; }
-          saved=r; t.objectStore('transactions').put(r);
-        };
-      };
-    };
+/* 32.6 — Τοπικές επιλογές και ιστορικό σε δική τους εγγραφή prefs.
+   Το app, το σχήμα v5, η εξαγωγή JSON και οι ημερήσιες λήψεις μένουν ίδια. */
+const GD_KEY='aurum.guard.1';
+const gdConfig=(x={})=>({id:GD_KEY,undo:x.undo===true,log:x.log===true,warn:x.warn===true,
+  days:[7,14,30].includes(x.days)?x.days:0,mark:Number.isFinite(x.mark)?x.mark:0,
+  start:Number.isFinite(x.start)?x.start:0,epoch:x.epoch||'',clearId:x.clearId||'',
+  edits:Array.isArray(x.edits)?x.edits.slice(0,200):[]});
+let gd=gdConfig(),gdBusy=false,gdScanning=false,gdDeleting=false;
+const gdUndoItems=[];
+function gdRead(store,id){
+  if(arguments.length===2&&(typeof id!=='string'||!id))throw codeErr(store==='categories'?'CAT_MISSING':store==='accounts'?'ACC_MISSING':'GONE');
+  return {store,id};
+}
+const gdConfigRead=()=>gdRead('prefs',GD_KEY);
+// Ένας κοινός σχεδιασμός για IndexedDB και MEM. Κάθε yield διαβάζει αμέσως
+// το επόμενο αίτημα στην ίδια συναλλαγή. Καμία ερώτηση όσο η βάση είναι ανοιχτή.
+function gdAtomic(names,work,readOnly=false){
+  return new Promise((resolve,reject)=>{
+    const writes=[];
+    const put=(store,rec)=>writes.push({store,rec:structuredClone(rec)});
+    const del=(store,id)=>writes.push({store,id});
+    const it=work(put,del);
+    let value,error,t;
+    if(!MEM){
+      t=db.transaction(names,readOnly?'readonly':'readwrite');
+      t.oncomplete=()=>{if(writes.length)bcPost();resolve(value);};
+      t.onabort=()=>reject(error||t.error||new Error('abort'));
+    }
+    function step(data){
+      try{
+        for(;;){
+          const n=it.next(data);
+          if(n.done){
+            value=n.value;
+            if(readOnly&&writes.length)throw Error('readonly');
+            for(const w of writes){
+              if(MEM){const m=MEM[w.store];if(w.rec)m.set(w.rec.id,w.rec);else m.delete(w.id);}
+              else {const st=t.objectStore(w.store);if(w.rec)st.put(w.rec);else st.delete(w.id);}
+            }
+            if(MEM)resolve(value);return;
+          }
+          const {store,id}=n.value;
+          if(MEM){const m=MEM[store]; data=structuredClone(id===undefined?[...m.values()]:m.get(id));continue;}
+          const st=t.objectStore(store),q=id===undefined?st.getAll():st.get(id);
+          q.onsuccess=()=>step(q.result);return;
+        }
+      }catch(e){error=e;if(t){try{t.abort();}catch(_){reject(e);}}else reject(e);}
+    }
+    step();
   });
 }
+function gdState(){
+  return gdAtomic(STORES,function*(){
+    const g={};for(const n of STORES) g[n]=yield gdRead(n);return g;
+  },true);
+}
+function gdOpen(){
+  if(!gdScanning)$('gd-result').textContent='Ο έλεγχος διαβάζει τα δεδομένα και τις εικόνες χωρίς να κάνει αλλαγές.';
+  go('v-guard');gdRender();
+}
+function gdRender(){
+  for(const key of ['undo','warn','log']){
+    const b=$('gd-'+key);b.setAttribute('aria-checked',String(gd[key]));
+    b.querySelector('.tgl')?.classList.toggle('on',gd[key]);
+  }
+  $('gd-clear').classList.toggle('hidden',!gd.edits.length);
+  $('gd-days').value=String(gd.days);
+  $('gd-done').classList.toggle('hidden',!gd.days);
+  const due=new Date(gd.mark||gd.start||Date.now());due.setDate(due.getDate()+gd.days);
+  const pending=gd.days>0&&todayISO()>=isoOf(due);
+  $('gd-next').textContent=(gd.mark?'Τελευταία δική σου επιβεβαίωση στις '+fmtDT(gd.mark)+'. ':'')+
+    (!gd.days?'Η υπενθύμιση είναι κλειστή.':pending?'Ώρα για νέο αντίγραφο.':'Επόμενη υπενθύμιση στις '+fmtDate(isoOf(due))+'.');
+  $('gd-rem').classList.toggle('hidden',!pending);
+  gdBar();
+}
+async function gdSet(key,v){
+  if(gdBusy)return;gdBusy=true;
+  try{
+    gd=await gdAtomic(['prefs'],function*(put){
+      const o=gdConfig(yield gdConfigRead());
+      if(['undo','log','warn'].includes(key))o[key]=!o[key];
+      else if(key==='days'&&[0,7,14,30].includes(v)){if(!o.days)o.start=Date.now();o.days=v;}
+      else if(key==='mark')o.mark=Date.now();
+      else if(key==='clear'){o.edits=[];o.clearId=uid();}
+      else throw Error('option');
+      if(!o.undo)o.epoch=uid();
+      put('prefs',o);return o;
+    });
+    if(stack.includes('v-detail'))renderDetail();
+  }catch(e){toast('Δεν αποθηκεύτηκε η επιλογή.');}
+  finally{gdBusy=false;gdRender();}
+}
+async function gdMark(){
+  if(await confirmBox('Έλεγξες ότι το νέο αρχείο JSON αποθηκεύτηκε εκτός εφαρμογής; Η επόμενη υπενθύμιση θα υπολογιστεί από σήμερα.','ΝΑΙ'))await gdSet('mark');
+}
+async function gdClear(){
+  if(await confirmBox('Να διαγραφεί το τοπικό ιστορικό αλλαγών όλων των συναλλαγών; Οι ίδιες οι συναλλαγές θα παραμείνουν.','ΕΚΚΑΘΑΡΙΣΗ'))await gdSet('clear');
+}
+async function gdScan(){
+  if(gdScanning)return;
+  gdScanning=true;const el=$('gd-result');$('gd-scan').disabled=true;
+  el.textContent='Έλεγχος εγγραφών και εικόνων…';
+  try{
+    const g=await gdState(),p=g.prefs.find(x=>x.id==='app');
+    const data={...g,app:'oikonomika',prefs:p?migratePrefs(p):null};
+    const c=validateBackup(data);
+    for(const [i,t] of data.transactions.entries()){
+      if(!Number.isSafeInteger(t.amount)||('checked' in t&&typeof t.checked!=='boolean'))throw Error('Μη έγκυρο ποσό ή κατάσταση στη συναλλαγή '+(i+1)+'.');
+    }
+    const catIndex=new Map(c.cats.map(row=>[row.id,row]));
+    for(const x of c.cats){
+      if(x.parentId&&catIndex.get(x.parentId)?.parentId)throw Error('Μη έγκυρη ιεραρχία στην κατηγορία «'+x.name+'».');
+    }
+    for(const a of data.accounts){
+      if(a.initial!=null&&!Number.isSafeInteger(a.initial))throw Error('Μη έγκυρο αρχικό ποσό στον λογαριασμό «'+a.name+'».');
+    }
+    for(const b of c.buds||[])if(!Number.isSafeInteger(b.amount))throw Error('Μη έγκυρο όριο προϋπολογισμού.');
+    for(const a of [...data.accounts,...data.categories]){
+      if(a.order!=null&&!Number.isFinite(a.order))throw Error('Μη έγκυρη σειρά για «'+a.name+'».');
+    }
+    await verifyBackupImages(c.cats,c.buds);
+    const imgs=[...c.cats,...(c.buds||[])].filter(x=>x.image).length;
+    el.textContent='Δεν εντοπίστηκε πρόβλημα στις '+fmtDT(Date.now())+'.\nΣυναλλαγές '+c.txs.length+' · Κατηγορίες '+c.cats.length+' · Λογαριασμοί '+c.accs.length+' · Προϋπολογισμοί '+c.buds.length+' · Εικόνες '+imgs+'.';
+  }catch(e){el.textContent='Ο έλεγχος σταμάτησε. '+(e.message||'Σφάλμα ανάγνωσης.')+' Δεν άλλαξε κανένα δεδομένο.';}
+  finally{gdScanning=false;$('gd-scan').disabled=false;}
+}
+const gdSame=(a,b)=>a&&b&&a.id===b.id&&a.createdAt===b.createdAt&&TX_FIELDS.every(f=>a[f]===b[f]);
+const gdMatch=(a,b)=>a&&b&&a.date===b.date&&a.amount===b.amount&&a.type===b.type&&a.accountId===b.accountId&&a.categoryId===b.categoryId;
+const gdLabels=(t,a,c)=>({
+  type:t.type==='expense'?'Έξοδο':'Έσοδο',amount:mgMoney(t.amount,a?.currency),
+  categoryId:c?.name||'Άγνωστη κατηγορία',accountId:a?.name||'Άγνωστος λογαριασμός',
+  date:fmtDate(t.date),time:t.time,payee:t.payee||'—',notes:t.notes||'—',checked:t.checked?'Ναι':'Όχι'
+});
+function gdHistory(id){
+  const list=gd.edits.filter(h=>h.id===id);
+  if(!list.length)return '';
+  return '<details class="card gd-edits"><summary>Ιστορικό αλλαγών ('+list.length+')</summary>'+
+    list.map(h=>'<article><time>'+esc(fmtDT(h.at))+'</time>'+h.changes.map(([f,x,y])=>'<strong>'+esc(TX_FLBL[f])+'</strong> · '+esc(x)+' → '+esc(y)).join('<br>')+'</article>').join('')+'</details>';
+}
+function dbSaveTx(rec,isEdit=false,base=null,exp=null,consent=null){
+  return gdAtomic(STORES,function*(put){
+    if(!Number.isSafeInteger(rec.amount)||rec.amount<=0||!validDate(rec.date)||!RE_TIME.test(rec.time))throw codeErr('INVALID_TX');
+    const cur=yield gdRead('transactions',rec.id);
+    if(isEdit&&!cur)throw codeErr('GONE');
+    if(!isEdit&&cur)throw codeErr('EXISTS');
+    let r=rec;
+    if(isEdit&&base){
+      const m=mgMerge(cur,rec,base,TX_GROUPS);
+      if(m.conf.length)throw codeErr('CONFLICT',{conf:m.conf,cur:structuredClone(cur)});
+      r=m.rec;
+    }
+    const cat=yield gdRead('categories',r.categoryId),acc=yield gdRead('accounts',r.accountId);
+    const code=txCheck(r,cat,acc);if(code)throw codeErr(code);
+    const cc=txCurCheck(r,acc,exp);if(cc)throw codeErr('CUR_CHANGED',cc);
+    const cfg=gdConfig(yield gdConfigRead());
+    if(cfg.warn&&!gdMatch(cur,r)){
+      const all=yield gdRead('transactions');
+      const similar=all.filter(t=>t.id!==r.id&&gdMatch(t,r));
+      if(similar.length){
+        const token=JSON.stringify([r,cat.name,acc.name,acc.currency,similar]);
+        if(consent!==token){
+          const where=cat.name+' · '+acc.name+'\n'+fmtDate(r.date)+' · '+mgMoney(r.amount,acc.currency);
+          const times=similar.map(t=>t.time).sort().join(', ');
+          throw codeErr('SIMILAR',{token,text:'Πιθανή διπλοκαταχώριση\n'+where+'\nΏρες παρόμοιων εγγραφών ('+similar.length+')  '+times+'\n\nΝα αποθηκευτεί η συναλλαγή;'});
+        }
+      }
+    }
+    if(isEdit&&cfg.log){
+      const fields=TX_FIELDS.filter(f=>!MG_EQ(cur[f],r[f]));
+      if(fields.length){
+        const oa=cur.accountId===r.accountId?acc:yield gdRead('accounts',cur.accountId);
+        const oc=cur.categoryId===r.categoryId?cat:yield gdRead('categories',cur.categoryId);
+        const x=gdLabels(cur,oa,oc),y=gdLabels(r,acc,cat);
+        if(oa?.currency!==acc.currency&&!fields.includes('amount'))fields.push('amount');
+        cfg.edits.unshift({id:r.id,at:Date.now(),changes:fields.map(f=>[f,x[f],y[f]])});
+        cfg.edits.length=Math.min(200,cfg.edits.length);put('prefs',cfg);
+      }
+    }
+    put('transactions',r);return structuredClone(r);
+  });
+}
+async function gdSaveForm(rec,form){
+  let consent=null;
+  for(;;){
+    try{return await dbSaveTx(rec,!!form._edit,form._edit?form._base:null,form._accCur,consent);}
+    catch(e){
+      if(e.code!=='SIMILAR')throw e;
+      if(!await confirmBox(e.info.text,'ΑΠΟΘΗΚΕΥΣΗ',{lines:true})||form!==draft||!formOnTop())return null;
+      consent=e.info.token;
+    }
+  }
+}
+function gdRemove(t,curCode){
+  return gdAtomic(STORES,function*(put,del){
+    const live=yield gdRead('transactions',t.id);
+    if(!gdSame(live,t))throw codeErr('UPDATED');
+    const a=yield gdRead('accounts',live.accountId);
+    if(!a||curCode!==a.currency)throw codeErr('UPDATED');
+    const cfg=gdConfig(yield gdConfigRead());
+    const edits=cfg.edits.filter(h=>h.id===t.id);
+    if(edits.length){cfg.edits=cfg.edits.filter(h=>h.id!==t.id);put('prefs',cfg);}
+    del('transactions',t.id);
+    return cfg.undo?{live,edits,epoch:cfg.epoch,clearId:cfg.clearId,curCode}:null;
+  });
+}
+function gdRecover(item){
+  return gdAtomic(STORES,function*(put){
+    const cfg=gdConfig(yield gdConfigRead()),t=item.live;
+    if(!cfg.undo||cfg.epoch!==item.epoch)throw codeErr('UPDATED');
+    const exists=yield gdRead('transactions',t.id);
+    const a=yield gdRead('accounts',t.accountId),c=yield gdRead('categories',t.categoryId);
+    if(exists||txCheck(t,c,a)||a.currency!==item.curCode)throw codeErr('UPDATED');
+    put('transactions',t);
+    if(item.edits.length&&cfg.clearId===item.clearId){
+      cfg.edits=[...cfg.edits,...item.edits].sort((a,b)=>b.at-a.at).slice(0,200);put('prefs',cfg);
+    }
+    return t;
+  });
+}
+function gdBar(){
+  for(let i=gdUndoItems.length-1;i>=0;i--){
+    const u=gdUndoItems[i];
+    if(!u.busy&&(u.until<=Date.now()||!gd.undo||u.epoch!==gd.epoch))gdUndoItems.splice(i,1);
+  }
+  const u=gdUndoItems.at(-1);
+  $('gd-undo-bar').classList.toggle('hidden',!u);
+  if(u){
+    $('gd-back').disabled=!!u.busy;
+    $('gd-msg').textContent=(u.live.type==='expense'?'Διαγράφηκε έξοδο ':'Διαγράφηκε έσοδο ')+mgMoney(u.live.amount,u.curCode);
+  }
+}
+async function gdUndo(){
+  const item=gdUndoItems.at(-1);gdBar();
+  if(!item||item.busy||item!==gdUndoItems.at(-1))return;
+  item.busy=true;gdBar();
+  try{await gdRecover(item);}
+  catch(e){item.busy=false;if(e.code==='UPDATED')item.until=0;gdBar();toast('Δεν έγινε αναίρεση. Έλεγξε τα τρέχοντα δεδομένα.');return;}
+  gdUndoItems.splice(gdUndoItems.indexOf(item),1);gdBar();
+  try{await loadAll();renderAll();toast('Η συναλλαγή επανήλθε.');}
+  catch(_){toast('Έγινε αναίρεση. Άνοιξε ξανά την εφαρμογή για ανανέωση.');}
+}
+async function deleteTx(){
+  if(gdDeleting)return;
+  const t=TXS.find(x=>x.id===currentTxId);
+  if(!t){toast('Η συναλλαγή δεν υπάρχει πλέον.');return;}
+  const currency=accById(t.accountId)?.currency;
+  gdDeleting=true;
+  try{
+    if(!await confirmBox((t.type==='income'?'Διαγραφή αυτού του εσόδου;':'Διαγραφή αυτού του εξόδου;')+'\n'+fmtDate(t.date)+' · '+t.time+'\n'+mgMoney(t.amount,currency), 'ΔΙΑΓΡΑΦΗ',{lines:true}))return;
+    if(currentTxId!==t.id||stack.at(-1)!=='v-detail')return;
+    let u;
+    try{u=await gdRemove(t,currency);}
+    catch(e){
+      if(e.code==='UPDATED'){await loadAll();if(!TXS.some(x=>x.id===t.id)&&stack.at(-1)==='v-detail')back();renderAll();toast('Η εγγραφή άλλαξε ή διαγράφηκε. Δεν έγινε διαγραφή.');}
+      else toast('Δεν ήταν δυνατή η διαγραφή.');
+      return;
+    }
+    if(u){u.until=Date.now()+15000;gdUndoItems.push(u);gd.undo=true;gd.epoch=u.epoch;gdBar();setTimeout(gdBar,15050);}
+    if(currentTxId===t.id&&stack.at(-1)==='v-detail')back();
+    await loadAll();renderAll();
+    if(!u)toast(t.type==='income'?'Το έσοδο διαγράφηκε':'Το έξοδο διαγράφηκε');
+  }catch(_){toast('Έλεγξε τη λίστα συναλλαγών μετά την ανανέωση.');}
+  finally{gdDeleting=false;}
+}
+// Το πλήρες στιγμιότυπο ελέγχεται πάλι ακριβώς πριν από την αντικατάσταση.
+// Αναζήτηση και τοπικές προτιμήσεις υπενθύμισης δεν αποτελούν περιεχόμενο του JSON.
+function gdSignature(g){
+  return JSON.stringify([g.accounts,g.categories,g.transactions,g.budgets,g.prefs.find(p=>p.id==='app'),gdConfig(g.prefs.find(p=>p.id===GD_KEY)).edits]);
+}
+function gdRestored(g,spec){
+  if(spec.signature!==undefined&&spec.signature!==gdSignature(g))throw codeErr('GD_CHANGED');
+  const cfg=gdConfig(g.prefs.find(p=>p.id===GD_KEY));
+  cfg.edits=[];cfg.epoch=uid();cfg.clearId=uid();return cfg;
+}
+function gdSummary(txs,accs){
+  const cur=new Map(accs.map(a=>[a.id,a.currency])),tot=new Map();
+  for(const t of txs){
+    const k=cur.get(t.accountId)||'';
+    const s=tot.get(k)||[0,0];s[t.type==='expense'?0:1]+=t.amount;tot.set(k,s);
+  }
+  return [...tot].sort(([a],[b])=>a.localeCompare(b)).map(([k,[x,y]])=>'Έξοδα '+mgMoney(x,k)+'\nΈσοδα '+mgMoney(y,k)).join('\n');
+}
+function gdPreview(g,c,keep){
+  const old=new Map(g.transactions.map(x=>[x.id,x]));
+  let add=0,edit=0;
+  for(const t of c.txs){const a=old.get(t.id);if(!a)add++;else if(!gdSame(t,a))edit++;old.delete(t.id);}
+  const row=(n,a,b)=>{
+    let details='';
+    if(a!==g.transactions){
+      const ids=new Map(a.map(r=>[r.id,r]));
+      let changed=0,added=0;
+      for(const fresh of b){
+        const prev=ids.get(fresh.id);ids.delete(fresh.id);
+        if(!prev){added++;continue;}
+        if([...new Set([...Object.keys(prev),...Object.keys(fresh)])].some(k=>!prefsSame(prev[k]??null,fresh[k]??null)))changed++;
+      }
+      if(added||ids.size||changed)details='\nΠροσθήκες '+added+' · Αλλαγές '+changed+' · Αφαιρέσεις '+ids.size;
+    }
+    return n+'   '+a.length+'  →  '+b.length+details;
+  };
+  const info=['Πριν  →  Μετά',row('Συναλλαγές',g.transactions,c.txs),row('Λογαριασμοί',g.accounts,c.accs),row('Κατηγορίες',g.categories,c.cats),row('Προϋπολογισμοί',g.budgets,keep),
+    '', 'Σύγκριση συναλλαγών με βάση το αναγνωριστικό','Νέες '+add+'   ·   Αλλαγμένες '+edit+'   ·   Αφαιρούνται '+old.size];
+  if(c.prefsPatch){
+    const prefs=normPrefs(migratePrefs(g.prefs.find(p=>p.id==='app')));
+    const diff=Object.keys(c.prefsPatch).filter(k=>!prefsSame(prefs[k],c.prefsPatch[k]));
+    if(diff.length)info.push('Διαφορετικές ρυθμίσεις στο αρχείο '+diff.length);
+  }
+  if(g.transactions.length)info.push('','Τρέχοντα σύνολα',gdSummary(g.transactions,g.accounts));
+  info.push('','Σύνολα μετά την επαναφορά',gdSummary(c.txs,c.accs)||'Καμία συναλλαγή');
+  if(gdConfig(g.prefs.find(p=>p.id===GD_KEY)).edits.length)info.push('','Θα διαγραφεί το τοπικό ιστορικό αλλαγών.');
+  return info.join('\n')+'\n\n';
+}
+
 const dbSaveExpense=rec=>dbSaveTx(rec);   // παλιό όνομα (συμβατότητα)
 /* 32.2: σύγκρουση στη φόρμα συναλλαγής — τίποτα δεν γράφτηκε. Η φόρμα ξαναχτίζεται από την αποθηκευμένη εγγραφή και κρατά ΜΟΝΟ τις
    ανεξάρτητες αλλαγές του χρήστη· για τα πεδία της σύγκρουσης δείχνει την αποθηκευμένη τιμή. Ο χρήστης ελέγχει και ξαναπατά ΑΠΟΘΗΚΕΥΣΗ. */
@@ -2716,11 +3064,12 @@ let CATS=[], TXS=[], ACCS=[], BUDS=[], BUDS_OK=false;
 const ACC_NAMES=new Map();   // τελευταίο γνωστό όνομα κάθε λογαριασμού (για μήνυμα όταν διαγραφεί)
 async function loadAll(){CATS=await dbAll('categories');TXS=await dbAll('transactions');for(const a of ACCS)ACC_NAMES.set(a.id,a.name);ACCS=await dbAll('accounts');for(const a of ACCS)ACC_NAMES.set(a.id,a.name);
   try{ BUDS=await dbAll('budgets'); BUDS_OK=true; }catch(e){ BUDS=[]; BUDS_OK=false; }
-  let p=null, sr=null; try{ const all=await dbAll('prefs'); p=all.find(x=>x.id==='app'); sr=all.find(x=>x.id==='search'); }catch(e){}
+  let p=null, sr=null; try{ const all=await dbAll('prefs'); gd=gdConfig(all.find(x=>x.id===GD_KEY)); p=all.find(x=>x.id==='app'); sr=all.find(x=>x.id==='search'); }catch(e){}
   SRCH=sr&&sr.cat&&sr.per&&sr.payee&&sr.notes&&Number.isFinite(sr.savedAt)&&Date.now()-sr.savedAt<=SRCH_TTL?{cat:sr.cat,per:sr.per,payee:sr.payee,notes:sr.notes,savedAt:sr.savedAt}:null;
   if(sr&&!SRCH){ try{ await dbDel('prefs','search'); }catch(e){} }   // έληξε (ή άκυρη) όσο η εφαρμογή ήταν κλειστή
   const pm=migratePrefs(p);   // αντιστοίχιση παλιού χρώματος πριν από τον έλεγχο εγκυρότητας
   prefsAccept(normPrefs(pm),prefsRevOf(p));   // παλαιότερη εκδοχή από αυτή που ήδη έχει η σελίδα αγνοείται
+  gdRender();
   if(p&&pm!==p) await prefsSilent();
   await homeFixAccs();   // αποθήκευση της νέας τιμής (αν αποτύχει, γίνεται ξανά στο επόμενο άνοιγμα)
 }
@@ -2800,7 +3149,7 @@ function toggleDial(force){
 let cfResolve;
 function confirmBox(text,yes='OK',o){const t=$('cfText');t.textContent=text;
   if(o&&o.full){const b=document.createElement('button');b.type='button';b.className='cf-more';b.textContent=o.more||'ΕΜΦΑΝΙΣΗ ΟΛΩΝ';b.onclick=()=>{const y=t.scrollTop;t.textContent=o.full;t.scrollTop=y;};t.appendChild(document.createElement('br'));t.appendChild(b);}
-  t.classList.toggle('long',text.length>220);t.scrollTop=0;$('cfYes').textContent=yes;$('cfNo').textContent=(o&&o.no)||'ΑΚΥΡΩΣΗ';$('cfNo').classList.toggle('hidden',!!(o&&o.single));showOverlay('ov-confirm');t.scrollTop=0;return new Promise(r=>cfResolve=r);}
+  t.classList.toggle('gd-lines',!!o?.lines);t.classList.toggle('long',text.length>220);t.scrollTop=0;$('cfYes').textContent=yes;$('cfNo').textContent=(o&&o.no)||'ΑΚΥΡΩΣΗ';$('cfNo').classList.toggle('hidden',!!(o&&o.single));showOverlay('ov-confirm');t.scrollTop=0;return new Promise(r=>cfResolve=r);}
 function cfAnswer(v){hideOverlay('ov-confirm');cfResolve&&cfResolve(v);}
 
 /* ---------- Επισκόπηση ---------- */
@@ -3450,7 +3799,7 @@ async function saveExpense(){
     const rec={...draft};
     delete rec.catDeleted; delete rec.accDeleted; for(const k of Object.keys(rec)) if(k[0]==='_') delete rec[k];   // κανένα εσωτερικό πεδίο στη βάση
     if(!draft._accCur||draft._accCur.id!==draft.accountId) draft._accCur=accCurSnap(draft.accountId);   // ασφάλεια: λογαριασμός χωρίς καταγραφή
-    await dbSaveTx(rec,!!draft._edit,draft._edit?draft._base:null,draft._accCur);      // έλεγχος ύπαρξης + σύγκριση + κατηγορίας + λογαριασμού + νομίσματος και εγγραφή σε ΜΙΑ συναλλαγή
+    if(!await gdSaveForm(rec,draft))return;      // έλεγχος ύπαρξης + σύγκριση + κατηγορίας + λογαριασμού + νομίσματος και εγγραφή σε ΜΙΑ συναλλαγή
   }catch(e){
     if(e&&e.code==='GONE'){ txGone(); return; }
     if(e&&e.code==='CUR_CHANGED'){ await txCurChanged(draft,e.info); return; }   // το κουμπί μένει ανενεργό μέχρι να κλείσει το μήνυμα
@@ -4553,16 +4902,10 @@ function renderDetail(){
     <div class="det-main">${iconHTML(c)}<span class="n">${esc(c?c.name:'Χωρίς κατηγορία')}</span><span>${money(t.amount,code)}</span></div>
     <div class="det-line"><span>Λογαριασμός:</span> ${esc(a?a.name:'-')}</div>
     <div class="det-line"><span>${inc?'Από':'Προς'}:</span> ${esc(t.payee||'-')}</div>
-    <div class="det-line"><span>Σημειώσεις:</span> ${esc(t.notes||'-')}</div></div>`;
+    <div class="det-line"><span>Σημειώσεις:</span> ${esc(t.notes||'-')}</div></div>${gdHistory(t.id)}`;
 }
 function editTx(){const t=TXS.find(x=>x.id===currentTxId);if(t)openExpense(t,'edit');}
 function duplicateTx(){const t=TXS.find(x=>x.id===currentTxId);if(t)openExpense(t,'dup');}
-async function deleteTx(){
-  const t=TXS.find(x=>x.id===currentTxId), inc=t&&t.type==='income';
-  if(!await confirmBox(inc?'Διαγραφή αυτού του εσόδου;':'Διαγραφή αυτού του εξόδου;','ΔΙΑΓΡΑΦΗ'))return;
-  await dbDel('transactions',currentTxId); await loadAll(); back(); renderAll(); toast(inc?'Το έσοδο διαγράφηκε':'Το έξοδο διαγράφηκε');
-}
-
 /* ---------- Προϋπολογισμοί ---------- */
 /* Εγγραφή: {id, kind:'single'|'multi'|'all', categoryIds:[], amount(λεπτά), currency, duration:'week'|'month'|'year'|'custom',
    start, end (ΕΕΕΕ-ΜΜ-ΗΗ, μόνο για 'custom'· η λήξη περιλαμβάνει όλη την ημέρα), recreate:false, createdAt} */
@@ -5352,7 +5695,7 @@ function fitDcalAmounts(){
 /* Αλλαγή ημερομηνίας με ανοιχτή εφαρμογή (μεσάνυχτα) ή επιστροφή από το παρασκήνιο: τοπική ώρα συσκευής */
 let lastToday=todayISO();
 function checkDayChange(){
-  const t=todayISO(); if(t===lastToday) return; const old=lastToday; lastToday=t;
+  const t=todayISO(); if(t===lastToday) return; gdRender(); const old=lastToday; lastToday=t;
   snapSchedule(0);   // νέα ημέρα → νέο ημερήσιο αντίγραφο
   if(dcal.sel===old&&dcal.y===+old.slice(0,4)&&dcal.m===+old.slice(5,7)-1){ dcal.sel=t; dcal.y=+t.slice(0,4); dcal.m=+t.slice(5,7)-1; }
   if(stack.includes('v-calendar')) renderDcal();   // καμία αλλαγή σε ανοιχτή φόρμα
@@ -5364,7 +5707,7 @@ function checkDayChange(){
 setInterval(checkDayChange,30000);
 let fitRaf=0; const refit=()=>{ cancelAnimationFrame(fitRaf); fitRaf=requestAnimationFrame(()=>{ if(stack.includes('v-calendar')) fitDcalAmounts(); }); };
 window.addEventListener('resize',refit); window.addEventListener('orientationchange',refit);
-document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ checkDayChange(); snapSchedule(600); } });
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ checkDayChange(); gdRender(); snapSchedule(600); } });
 window.addEventListener('pageshow',checkDayChange); window.addEventListener('focus',checkDayChange);
 function dcalNew(type){   // σημερινή: τρέχουσα ώρα · άλλη ημερομηνία: 00:00
   checkDayChange();   // αμέσως πριν: αν μόλις άλλαξε η ημέρα, η σημερινή επιλογή μεταφέρεται στη νέα ημέρα
@@ -5673,8 +6016,8 @@ async function importBackupObj(raw,src=null){
   let why=src&&src.note||'';
   for(let attempt=0;attempt<5;attempt++){
     // οι προϋπολογισμοί και οι κατηγορίες διαβάζονται από την αποθήκευση τη στιγμή της ερώτησης
-    let cur, curCats;
-    try{ cur=await dbAll('budgets'); curCats=await dbAll('categories'); }
+    let cur, curCats, before;
+    try{await prefsQ;before=await gdState();cur=before.budgets;curCats=before.categories;}
     catch(e){ toast('Δεν ήταν δυνατή η ανάγνωση των τρεχόντων προϋπολογισμών. Δεν άλλαξε τίποτα.'); return; }
     const plan=budRestorePlan(cur,clean.buds,clean.cats), expect=budSig(plan.removed,curCats);   // 32: με τις τρέχουσες κατηγορίες
     const nameOf=b=>b.kind==='single'?((curCats.find(c=>c.id===b.categoryIds[0])||{}).name||'Χωρίς κατηγορία'):((b.name||'').trim()||(b.kind==='all'?'Όλες οι κατηγορίες':'Χωρίς όνομα'));
@@ -5693,14 +6036,15 @@ async function importBackupObj(raw,src=null){
     const parts=[pl(clean.accs.length,'λογαριασμού','λογαριασμών'),pl(clean.cats.length,'κατηγορίας','κατηγοριών'),pl(clean.txs.length,'συναλλαγής','συναλλαγών')];
     if(clean.buds!=null&&clean.buds.length) parts.push(pl(clean.buds.length,'προϋπολογισμού','προϋπολογισμών'));
     const what=parts.slice(0,-1).join(', ')+' και '+parts[parts.length-1];
-    if(!await confirmBox(`${why}Επαναφορά ${what}${clean.prefs?' μαζί με τις ρυθμίσεις':''}; Τα τρέχοντα δεδομένα θα αντικατασταθούν.${budNote}`,'ΕΠΑΝΑΦΟΡΑ'))return;
+    const signature=gdSignature(before);
+    if(!await confirmBox(`${why}${gdPreview(before,clean,plan.keep)}Επαναφορά ${what}${clean.prefs?' μαζί με τις ρυθμίσεις':''}; Τα τρέχοντα δεδομένα θα αντικατασταθούν.${budNote}`,'ΕΠΑΝΑΦΟΡΑ',{lines:true}))return;
     if(importing)return; importing=true;
     // Έκδοση 29.1: αντίγραφο «Πριν από επαναφορά» και επαναφορά σε ΜΙΑ συναλλαγή (dbRestoreSafe).
     // Αποτυχία του αντιγράφου → προειδοποίηση με «ΝΕΑ ΠΡΟΣΠΑΘΕΙΑ»· η νέα προσπάθεια διαβάζει ξανά τα πιο πρόσφατα δεδομένα.
     let err=null;
     for(;;){
       err=null;
-      try{ await prefsQ; await dbRestoreSafe(clean.cats,clean.txs,clean.accs,clean.prefsPatch,{file:clean.buds,cats:clean.cats,expect},src); }
+      try{ await prefsQ; await dbRestoreSafe(clean.cats,clean.txs,clean.accs,clean.prefsPatch,{file:clean.buds,cats:clean.cats,expect,signature},src); }
       catch(e){ err=e||new Error('abort'); }
       if(err&&err.snap){
         importing=false;
@@ -5712,6 +6056,7 @@ async function importBackupObj(raw,src=null){
     importing=false;
     if(err){
       await loadAll(); renderAll();
+      if(err.code==='GD_CHANGED'){why='Τα δεδομένα άλλαξαν. Έλεγξε ξανά την ενημερωμένη σύγκριση.\n\n';continue;}
       if(err.code==='BUDS_CHANGED'){ why='Οι προϋπολογισμοί ή τα ονόματα των κατηγοριών τους άλλαξαν από άλλη σελίδα μετά την προηγούμενη ερώτηση, οπότε η επαναφορά δεν έγινε και δεν άλλαξε τίποτα. '; continue; }
       if(err.code==='SRC_GONE'){ toast('Το αντίγραφο διαγράφηκε όσο ήταν ανοιχτή η ερώτηση. Η επαναφορά ακυρώθηκε· δεν άλλαξε τίποτα.'); if(stack.includes('v-backup')) bkRender(); return; }
       if(err.code==='SRC_CHANGED'&&src){
@@ -5726,7 +6071,7 @@ async function importBackupObj(raw,src=null){
     }
     await loadAll(); renderAll(); if(stack.includes('v-backup')) bkRender(); toast('Η επαναφορά ολοκληρώθηκε'); return;
   }
-  toast('Οι προϋπολογισμοί αλλάζουν συνεχώς από άλλη σελίδα. Δεν άλλαξε τίποτα· δοκίμασε ξανά.');
+  toast('Τα δεδομένα αλλάζουν συνεχώς από άλλη σελίδα. Δεν άλλαξε τίποτα· δοκίμασε ξανά.');
 }
 
 /* ---------- Αυτόματα αντίγραφα ασφαλείας (Έκδοση 29, διορθώσεις 29.1) ----------
@@ -5859,14 +6204,14 @@ function dbRestoreSafe(cats,txs,accs,prefsPatch,spec,src){
     try{
       if(src) srcCheck(MEM.snaps.get(src.id),MEM.snapdata.get(src.id));
       const g={}; for(const n of STORES) g[n]=[...(MEM[n]||new Map()).values()].map(o=>structuredClone(o));
-      const keep=budsKeep(g.budgets,g.categories||[]);
+      const keep=budsKeep(g.budgets,g.categories||[]), gdNext=gdRestored(g,spec);
       const rec=restorePrefs(MEM.prefs.get('app')||null,prefsPatch,accs,new Set(keep.map(b=>b.id)));
       const puts=[]; let out;
       try{ out=snapApply('prerestore',now,day,g,[...MEM.snaps.values()],{put:(m,d)=>puts.push([m,d]),del:()=>{}}); }catch(e){ throw snapFail(e); }
       // όλα μαζί, χωρίς ενδιάμεση κατάσταση
       for(const [m,d] of puts){ MEM.snaps.set(m.id,m); MEM.snapdata.set(m.id,{id:m.id,data:d}); }
       const mk=a=>new Map(a.map(o=>[o.id,structuredClone(o)]));
-      MEM.categories=mk(cats); MEM.transactions=mk(txs); MEM.accounts=mk(accs); if(rec) MEM.prefs.set('app',rec); MEM.budgets=mk(keep);
+      MEM.prefs.set(GD_KEY,gdNext); MEM.categories=mk(cats); MEM.transactions=mk(txs); MEM.accounts=mk(accs); if(rec) MEM.prefs.set('app',rec); MEM.budgets=mk(keep);
       snapPost(); return Promise.resolve(out);
     }catch(e){ return Promise.reject(e); }
   }
@@ -5884,7 +6229,7 @@ function dbRestoreSafe(cats,txs,accs,prefsPatch,spec,src){
     const step=()=>{ if(++n<total) return;
       try{
         srcCheck(sm,sd);
-        const keep=budsKeep(g.budgets||[],g.categories||[]);
+        const keep=budsKeep(g.budgets||[],g.categories||[]), gdNext=gdRestored(g,spec);
         const rec=restorePrefs((g.prefs||[]).find(x=>x.id==='app')||null,prefsPatch,accs,new Set(keep.map(b=>b.id)));
         const ms=t.objectStore(SNAP_META), ds=t.objectStore(SNAP_DATA);
         // σύγχρονη αποτυχία κατά τη δημιουργία/εγγραφή του αντιγράφου → αποτυχία αντιγράφου
@@ -5896,7 +6241,7 @@ function dbRestoreSafe(cats,txs,accs,prefsPatch,spec,src){
         for(const c of cats) cs.put(c);
         for(const x of txs) ts.put(x);
         for(const b of keep) bs.put(b);
-        if(rec) ps.put(rec);
+        if(rec) ps.put(rec); ps.put(gdNext);
       }catch(e){ failed=failed||e; try{ t.abort(); }catch(_){} }
     };
     try{
@@ -7263,7 +7608,7 @@ function csvReportHTML(R){
    · Έκδοση 30.6: ΜΙΑ συνάρτηση επιλογής στόχου (pwaPickTarget) για την ένδειξη ΚΑΙ για το «ΕΝΗΜΕΡΩΣΗ». Μια ελλιπής αναμένουσα έκδοση
      επιλέγεται (για επισκευή πριν την ενεργοποίηση) μόνο όταν δεν υπάρχει άλλος κατάλληλος, πλήρης στόχος.
    · Στην προεπισκόπηση του Claude (ή μέσα σε πλαίσιο) δεν καταχωρίζεται Service Worker. */
-const APP_VERSION='32.5';
+const APP_VERSION='32.6';
 const PWA={inited:false,state:'init',reg:null,info:null,cinfo:null,mismatch:null,updReady:false,later:false,applying:false,expect:null,applyTimer:0,
   reloadPending:false,pendingApply:false,lastCheck:0,updErr:false,checking:false,busy:false,regErr:null,asking:null,askBusy:false,lastAsk:0,src:null,rel:null,viaPrev:false};
 // Ασφαλείς οθόνες (χωρίς φόρμα): οι οθόνες γραφημάτων v-chcat / v-chtime ΔΕΝ περιλαμβάνονται (έχουν προσωρινές ρυθμίσεις)
@@ -7501,7 +7846,7 @@ async function pwaRetry(){
 function pwaSafe(){
   try{
     pwaTrackDb(db);
-    if(importing||bkBusy||snapBusy||bkShare||pwaOps>0||pwaWrites>0) return false;
+    if(gdScanning||gdBusy||gdDeleting||gdUndoItems.length||importing||bkBusy||snapBusy||bkShare||pwaOps>0||pwaWrites>0) return false;
     if(csvActive()) return false;   // Έκδοση 31: ανάγνωση, ανάλυση, προεπισκόπηση, αντιστοιχίσεις, επιβεβαίωση, αντίγραφο, εισαγωγή
     if(document.querySelector('.overlay.show,.scrim.show,.drawer.show,.dial.show')) return false;
     return PWA_SAFE.has(stack[stack.length-1]);
