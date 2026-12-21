@@ -1101,38 +1101,66 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
 #catPickList .tx-direct{min-height:48px}
 #catPickList .tx-direct .icon{width:30px;height:30px}
 
-/* Μόνο το πληκτρολόγιο ποσών. */
-#ov-keypad{padding:calc(var(--sat) + 4px) var(--sar) 0 var(--sal);justify-content:center}
+/* 32.9 — Το πληκτρολόγιο ποσού ανοίγει μόνο με ρητή επιλογή. */
+#ov-keypad{
+  padding:calc(var(--sat) + 4px) calc(var(--sar) + 12px) max(var(--sab),12px) calc(var(--sal) + 12px);
+  justify-content:center;background:rgba(6,6,9,.56)
+}
 #ov-keypad .sheet{
-  max-width:540px;max-height:100%;overflow:auto;overscroll-behavior:contain;
-  background:linear-gradient(155deg,#272529 0%,#19191d 43%,#131316 100%);
-  border-radius:26px 26px 0 0;box-shadow:0 -16px 48px #0006,inset 0 1px 0 #f6dab24d;
-  padding:0 14px calc(10px + var(--sab))
+  max-width:354px;max-height:100%;overflow:auto;overscroll-behavior:contain;
+  border:1px solid #e6c28a38;border-radius:25px;padding:0 12px 12px;
+  background:radial-gradient(ellipse at 12% -25%,#8d633337,transparent 58%),linear-gradient(150deg,#242427,#161619 72%);
+  box-shadow:0 16px 42px #0008,inset 0 1px 0 #fff1
 }
-#ov-keypad .kp-head{display:flex;align-items:center;gap:14px;padding:14px 6px 12px;border-bottom:1px solid #e6c28a30}
-#ov-keypad .kp-caption{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:.13em}
-#ov-keypad .kp-disp{min-width:0;flex:1;padding:0;white-space:nowrap;line-height:1.2;font-size:clamp(32px,10vw,44px);font-weight:550;letter-spacing:-.025em;overflow-x:auto}
-#ov-keypad .kp-disp.kp-long{font-size:clamp(22px,6.75vw,39px)}
-#ov-keypad .kp{gap:9px;padding:14px 0 12px}
+#ov-keypad .kp-head{display:flex;align-items:center;gap:12px;padding:0 6px;height:54px}
+#ov-keypad .kp-caption{display:flex;align-items:center;gap:8px;color:#edce9f;font-size:14px;font-weight:550}
+#ov-keypad svg{display:block;width:22px;height:22px;margin:auto;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#ov-keypad .kp-caption svg{margin:0;width:20px;height:20px}
+#ov-keypad .kp-disp{min-width:0;flex:1;padding:0;white-space:nowrap;line-height:1.2;font-size:32px;font-weight:550;letter-spacing:-.02em;color:#fff9ef;overflow-x:auto;scrollbar-width:none}
+#ov-keypad .kp-disp.kp-long{font-size:clamp(20px,6.1vw,25px)}
+#ov-keypad .kp{gap:6px 7px;padding:0 0 10px}
 #ov-keypad .kp button{
-  height:clamp(48px,6.6vh,60px);border-radius:16px;font-variant-numeric:tabular-nums;
-  background:linear-gradient(175deg,#36363d,#29292f);color:#faf9f7;
-  box-shadow:inset 0 1px 0 #ffffff17,inset 0 0 0 1px #ffffff08,0 2px 3px #0004;
-  touch-action:manipulation
+  height:clamp(44px,5.25vh,47px);border-radius:13px;font-size:23px;font-weight:500;font-variant-numeric:tabular-nums;
+  background:linear-gradient(175deg,#38383e,#303035);color:#faf9f7;
+  box-shadow:inset 0 1px 0 #ffffff17,inset 0 0 0 1px #ffffff08,0 1px 2px #0004;touch-action:manipulation
 }
-#ov-keypad .kp .kp-fn,#ov-keypad .kp .kp-del{background:#242429;color:var(--gold);box-shadow:inset 0 0 0 1px #e6c28a30}
-#ov-keypad .kp .kp-fn{font-size:30px}
-#ov-keypad .kp button:active{background:#524637;color:#fff4df;box-shadow:inset 0 0 0 1px var(--gold-line);transform:scale(.965)}
-#ov-keypad svg{display:block;width:24px;height:24px;margin:auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#ov-keypad .btn.p{width:100%;height:50px;border-radius:16px;background:linear-gradient(115deg,#f5d9a8,#e6c28a 56%,#dbb477);color:var(--gold-ink);font-weight:650;letter-spacing:.06em;gap:8px;box-shadow:inset 0 1px 0 #ffffff66}
-#ov-keypad .btn.p svg{margin:0;width:21px;height:21px;stroke-width:2.2}
+#ov-keypad .kp .kp-fn,#ov-keypad .kp .kp-del{background:#29272a;color:#f2d19e;box-shadow:inset 0 0 0 1px #e6c28a25}
+#ov-keypad .kp .kp-fn{font-size:28px}
+#ov-keypad .kp button:active{background:#544738;color:#fff4df;box-shadow:inset 0 0 0 1px var(--gold-line);transform:scale(.975)}
+#ov-keypad .btn.p{width:100%;height:45px;border-radius:14px;background:linear-gradient(108deg,#f6dcb1,#e8c590 56%,#ddb577);color:var(--gold-ink);font-weight:650;font-size:14px;letter-spacing:.04em;gap:7px;box-shadow:inset 0 1px 0 #ffffff70;touch-action:manipulation}
+#ov-keypad .btn.p svg{margin:0;width:19px;height:19px;stroke-width:2.2}
+@media (max-width:349px){
+  #ov-keypad .kp-head{gap:6px;padding:0 3px}
+  #ov-keypad .kp-caption svg{display:none}
+  #ov-keypad .kp-disp{font-size:28px}
+}
 @media (max-height:540px){
-  #ov-keypad .sheet{padding-bottom:calc(var(--sab) + 4px)}
-  #ov-keypad .kp-head{padding:4px 6px}
-  #ov-keypad .kp-disp,#ov-keypad .kp-disp.kp-long{font-size:26px}
-  #ov-keypad .kp{padding:6px 0;gap:5px 8px}
+  #ov-keypad{padding-bottom:max(var(--sab),5px)}
+  #ov-keypad .sheet{padding:0 10px 8px;border-radius:19px}
+  #ov-keypad .kp-head{height:39px}
+  #ov-keypad .kp-disp,#ov-keypad .kp-disp.kp-long{font-size:25px}
+  #ov-keypad .kp{padding:0 0 7px;gap:4px 7px}
   #ov-keypad .kp button,#ov-keypad .btn.p{height:44px;border-radius:12px}
 }
+/* Τα δύο ψηφία κάθε ώρας ή λεπτού χωρούν ολόκληρα στον άξονα του τροχού.
+   Η επιλεγμένη γραμμή αλλάζει μόνο χρώμα, ποτέ μέγεθος ή γεωμετρία. */
+#ov-time .pk-h,#ov-time .pk-w{display:grid;grid-template-columns:100px 24px 100px;column-gap:0;justify-content:center}
+#ov-time .pk-h span{width:auto}
+#ov-time .pk-h span:last-child{grid-column:3}
+#ov-time .pk-w .colon{width:24px;transform:none;font-size:28px}
+#ov-time .pk-w .wheel{
+  width:100px;min-width:0;overflow-x:hidden;overflow-y:auto;touch-action:pan-y;
+  overscroll-behavior:none;scroll-snap-type:y mandatory;overflow-anchor:none
+}
+#ov-time .pk-w .wheel div[data-i]{
+  width:100%;height:44px;line-height:44px;white-space:nowrap;text-align:center;
+  font-size:27px;font-weight:550;font-variant-numeric:tabular-nums;
+  transform:none;transition:none;will-change:auto;scroll-snap-align:center none
+}
+#ov-time .pk-w{flex:none}
+@media(max-height:520px){#ov-time .dlg.pk{max-height:100%;overflow-y:auto}}
+
+#ov-time.show>.dlg{animation:none}
 #catPickList .tx-choice{width:100%;text-align:left}
 #catPickList .tx-choice.sub{width:calc(100% - 30px)}
 #catPickList :is(.tx-group,.tx-choice) .n{overflow-wrap:anywhere;min-width:0}
@@ -1719,7 +1747,7 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
     <div class="card">
       <button class="pref" id="stHelp" onclick="openHomeHelp()"><svg viewBox="0 0 24 24"><path d="M11 18h2v-2h-2zm1-16a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm0-14a4 4 0 0 0-4 4h2a2 2 0 1 1 4 0c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4z"/></svg><div><div class="t">Βοήθεια</div><div class="d">Προσαρμογή της Επισκόπησης και προσθήκη συναλλαγών.</div></div></button>
       <button class="pref" id="stOffline" onclick="openOfflinePage()"><svg viewBox="0 0 24 24"><path d="M19.4 10A7.5 7.5 0 0 0 5.4 8 6 6 0 0 0 6 20h13a5 5 0 0 0 .4-10zM19 18H6a4 4 0 0 1-.4-8l1.1-.1.5-1A5.5 5.5 0 0 1 17.5 10l.3 1.5 1.5.1A3 3 0 0 1 19 18zm-8.5-2.2-3-3 1.4-1.4 1.6 1.6 4.6-4.6 1.4 1.4z"/></svg><div><div class="t">Λειτουργία χωρίς σύνδεση</div><div class="d">Κατάσταση προετοιμασίας και ενημερώσεις της εφαρμογής.</div></div></button>
-      <div class="pref" style="cursor:default"><svg viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/></svg><div><div class="t">Έκδοση</div><div class="d" id="verInfo">32.7 (20-12-2026)</div></div></div>
+      <div class="pref" style="cursor:default"><svg viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/></svg><div><div class="t">Έκδοση</div><div class="d" id="verInfo">32.9 (21-12-2026)</div></div></div>
     </div>
   </div>
 </section>
@@ -1955,7 +1983,7 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
 <!-- ======== ΣΥΡΤΑΡΙ ======== -->
 <div class="dscrim" id="dscrim" onclick="closeDrawer()"></div>
 <nav class="drawer" id="drawer">
-  <div class="drawer-h"><img class="dh-icon" src="apple-touch-icon.png" width="44" height="44" alt="" draggable="false"><div class="dh-t"><span class="dh-name">Aurum</span><small>Έκδοση 32.7</small></div></div>
+  <div class="drawer-h"><img class="dh-icon" src="apple-touch-icon.png" width="44" height="44" alt="" draggable="false"><div class="dh-t"><span class="dh-name">Aurum</span><small>Έκδοση 32.9</small></div></div>
   <button class="dr on" data-v="v-home" onclick="navTop('v-home')"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg>Επισκόπηση</button>
   <button class="dr" data-v="v-summary" onclick="navTop('v-summary')"><svg viewBox="0 0 24 24"><path d="M3 5h18v2H3zm0 6h18v2H3zm0 6h18v2H3z"/></svg>Σύνοψη</button>
   <button class="dr" data-v="v-txs" onclick="navTop('v-txs')"><svg viewBox="0 0 24 24"><path d="M4 6h2v2H4zm4 0h12v2H8zM4 11h2v2H4zm4 0h12v2H8zm-4 5h2v2H4zm4 0h12v2H8z"/></svg>Συναλλαγές</button>
@@ -2103,8 +2131,8 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
 
 <!-- ======== ΠΛΗΚΤΡΟΛΟΓΙΟ ΑΞΙΑΣ ======== -->
 <div class="overlay bottom" id="ov-keypad" onclick="if(event.target===this)keypadOk()">
-  <div class="sheet">
-    <div class="kp-head"><span class="kp-caption">ΠΟΣΟ</span><div class="kp-disp" id="kpDisp" aria-live="polite">0</div></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Πληκτρολόγιο ποσού">
+    <div class="kp-head"><span class="kp-caption"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="4"/><path d="M8 7h8M8 12h.2M12 12h.2M16 12h.2M8 16.5h.2M12 16.5h.2M16 16.5h.2" stroke-width="2.1"/></svg>Ποσό</span><div class="kp-disp" id="kpDisp" aria-live="polite">0</div></div>
     <div class="kp">
       <button onclick="kp('1')">1</button><button onclick="kp('2')">2</button><button onclick="kp('3')">3</button>
       <button onclick="kp('4')">4</button><button onclick="kp('5')">5</button><button onclick="kp('6')">6</button>
@@ -3794,7 +3822,7 @@ const hcDrag=(()=>{
 hcDrag.bind();
 
 /* ---------- Αυτόματα βήματα νέας καταχώρισης (ακυρώνονται όταν φεύγω από τη φόρμα) ---------- */
-const autoT={pick:null,kp:null};
+const autoT={pick:null};
 function cancelAuto(){ for(const k in autoT){ if(autoT[k]){ clearTimeout(autoT[k]); autoT[k]=null; } } }
 function formOnTop(){ return !!draft && stack[stack.length-1]==='v-expense'; }
 
@@ -3820,7 +3848,7 @@ function openExpense(src,mode,type,at){
   // 31.1: αρχική ακριβής τιμή και τιμή που εμφανίζει πραγματικά το (μονόγραμμο) πεδίο, χωριστά: αν ο χρήστης δεν αλλάξει το πεδίο,
   // η αποθήκευση κρατά την αρχική τιμή (κενά, αλλαγές γραμμής) — η αφαίρεση κενών γίνεται μόνο σε ό,τι έγραψε ο χρήστης.
   draft._txt = src ? {payee:[src.payee||'',$('expPayee').value],notes:[src.notes||'',$('expNotes').value]} : null;
-  draft._auto = mode===undefined&&!PREFS.ntxQuickOff;   // νέα καταχώριση: κατηγορία → αξία αυτόματα (εκτός αν απενεργοποιήθηκε η γρήγορη συμπλήρωση)
+  draft._auto = mode===undefined&&!PREFS.ntxQuickOff;   // νέα καταχώριση: αυτόματο άνοιγμα μόνο της επιλογής κατηγορίας (εκτός αν απενεργοποιήθηκε η γρήγορη συμπλήρωση)
   renderExpenseForm(); go('v-expense');
   if(draft._auto) autoT.pick=setTimeout(()=>{ autoT.pick=null; if(formOnTop()&&!draft.categoryId) openCatPicker(); },280);
 }
@@ -3857,7 +3885,7 @@ async function saveExpense(){
   { const v=k=>{ const cur=$(k==='payee'?'expPayee':'expNotes').value, o=draft._txt&&draft._txt[k];
       return o&&cur===o[1]?o[0]:cur.trim(); };          // ανέγγιχτο πεδίο → αρχική ακριβής τιμή · αλλαγμένο → ό,τι έγραψε ο χρήστης (trim, όπως πριν)
     draft.payee=v('payee'); draft.notes=v('notes'); }
-  if(!(draft.amount>0)){toast('Συμπλήρωσε την αξία');openKeypad();return;}
+  if(!(draft.amount>0)){toast('Συμπλήρωσε την αξία');return;}
   if(!draft.accountId||!accById(draft.accountId)){
     if(draft.accountId){draft.accountId=null;draft.accDeleted=true;renderExpenseForm();}
     toast('Επίλεξε λογαριασμό');openAccPicker();return;
@@ -3910,7 +3938,7 @@ function kpDisplay(){
 function openKeypad(){
   if(!formOnTop())return;
   document.activeElement&&document.activeElement.blur();
-  kpTarget='expense'; kpBuf=kpStart(draft.amount);
+  cancelAuto(); toastClear('Συμπλήρωσε την αξία'); kpTarget='expense'; kpBuf=kpStart(draft.amount);
   kpDisplay(); showOverlay('ov-keypad');
 }
 function kp(k){
@@ -3954,6 +3982,8 @@ function wheelMark(el){
 }
 function wheelTo(el,i){
   const n=el.querySelectorAll('[data-i]').length; i=Math.max(0,Math.min(n-1,i));
+  // Οι τροχοί της ώρας κυλούν με το δάχτυλο. Το πάτημα επιλέγει αμέσως τη γραμμή.
+  if(el.id==='wHour'||el.id==='wMin'){setWheel(el,i);return;}
   el._target=i; wheelMark(el);
   if(RM()){ el.scrollTop=i*ROW; el._target=null; return; }
   el.scrollTo({top:i*ROW,behavior:'smooth'});
@@ -3979,7 +4009,6 @@ function openTimePicker(){
   buildWheel($('wMin'),Array.from({length:60},(_,i)=>pad2(i)));
   showOverlay('ov-time');
   setWheel($('wHour'),h); setWheel($('wMin'),m);
-  requestAnimationFrame(()=>{ setWheel($('wHour'),h); setWheel($('wMin'),m); });
 }
 // ΤΩΡΑ: η πραγματική τοπική ώρα της συσκευής εκείνη τη στιγμή· αλλάζει μόνο την προσωρινή επιλογή (δεν κλείνει, δεν αποθηκεύει)
 function timeNow(){ const t=new Date(); wheelTo($('wHour'),t.getHours()); wheelTo($('wMin'),t.getMinutes()); }
@@ -4146,7 +4175,6 @@ function pickCat(id){
   if(pickMode==='budget'){ bd.categoryIds=[id]; renderBudgetForm(); return; }
   if(pickMode==='parent'){ce.parentId=id;renderCeParent();return;}
   draft.categoryId=id;draft.catDeleted=false;renderExpenseForm();
-  if(draft._auto&&!(draft.amount>0)) autoT.kp=setTimeout(()=>{ autoT.kp=null; if(formOnTop()) openKeypad(); },180);
 }
 
 /* ---------- Διαχείριση κατηγοριών (Προτιμήσεις → Διαχείριση κατηγοριών) ---------- */
@@ -5626,14 +5654,14 @@ function toggleChdDial(force){
   $('chdDial').classList.toggle('show',show); $('chdDialScrim').classList.toggle('show',show); $('chdFab').classList.toggle('open',show);
 }
 function chdNew(type){
-  // ίδιος τύπος με την αναφορά: προεπιλεγμένη η κατηγορία της (όταν είναι συγκεκριμένη) και μετά το πληκτρολόγιο
+  // ίδιος τύπος με την αναφορά: προεπιλεγμένη η κατηγορία της (όταν είναι συγκεκριμένη)
   // άλλος τύπος: κανονική ροή, ανοίγει αυτόματα η επιλογή κατηγορίας του τύπου αυτού
   // νόμισμα αναφοράς: πρώτος διαθέσιμος λογαριασμός του ίδιου νομίσματος (αλλάζει κανονικά από τη φόρμα)
   toggleChdDial(false); if(!chd) return;
   openExpense(null,undefined,type);
   const acc=sortedAccs().find(a=>a.currency===chd.cur); if(acc&&draft){ draft.accountId=acc.id; draft._accCur=accCurSnap(acc.id); renderExpenseForm(); }
   const catId=chd.key==='__self'?chd.parent:(chd.key==='__none'?null:chd.key);
-  if(type===chd.side&&catId&&catById(catId)){ cancelAuto(); draft.categoryId=catId; renderExpenseForm(); setTimeout(()=>{ if(formOnTop()&&!(draft.amount>0)) openKeypad(); },300); }
+  if(type===chd.side&&catId&&catById(catId)){ cancelAuto(); draft.categoryId=catId; renderExpenseForm(); }
 }
 
 /* ===== Φόρμα Χρόνου ===== */
@@ -7739,7 +7767,7 @@ function csvReportHTML(R){
    · Έκδοση 30.6: ΜΙΑ συνάρτηση επιλογής στόχου (pwaPickTarget) για την ένδειξη ΚΑΙ για το «ΕΝΗΜΕΡΩΣΗ». Μια ελλιπής αναμένουσα έκδοση
      επιλέγεται (για επισκευή πριν την ενεργοποίηση) μόνο όταν δεν υπάρχει άλλος κατάλληλος, πλήρης στόχος.
    · Στην προεπισκόπηση του Claude (ή μέσα σε πλαίσιο) δεν καταχωρίζεται Service Worker. */
-const APP_VERSION='32.7';
+const APP_VERSION='32.9';
 const PWA={inited:false,state:'init',reg:null,info:null,cinfo:null,mismatch:null,updReady:false,later:false,applying:false,expect:null,applyTimer:0,
   reloadPending:false,pendingApply:false,lastCheck:0,updErr:false,checking:false,busy:false,regErr:null,asking:null,askBusy:false,lastAsk:0,src:null,rel:null,viaPrev:false};
 // Ασφαλείς οθόνες (χωρίς φόρμα): οι οθόνες γραφημάτων v-chcat / v-chtime ΔΕΝ περιλαμβάνονται (έχουν προσωρινές ρυθμίσεις)
