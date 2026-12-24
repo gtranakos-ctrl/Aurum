@@ -1163,6 +1163,33 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
 }
 @media (prefers-reduced-motion:reduce){#ov-time .pk-w .wheel div[data-i]{transition:none}}
 #ov-time .pk-w{flex:none}
+/* 32.11 — Κάθε τροχός ημερομηνίας στη φόρμα συναλλαγής κυλά μόνο κατακόρυφα. */
+#ov-date.show > #dateDlg.pk{animation:none}
+#dateDlg.pk .pk-h3,#dateDlg.pk .wheels{
+  display:grid;grid-template-columns: minmax(0,60fr) minmax(0,156fr) minmax(0,84fr);
+  column-gap:4px;padding-inline:16px;flex:none
+}
+#dateDlg.pk .pk-h3 span,#dateDlg.pk .wheel{min-width:0;width:100%!important}
+#dateDlg.pk .wheel{
+  overflow-x:hidden;overflow-y:auto;overscroll-behavior:none;touch-action:pan-y pinch-zoom;
+  overflow-anchor:none;scroll-snap-type:y mandatory
+}
+#dateDlg.pk .wheel div[data-i]{
+  width:100%;height:44px;line-height:44px;white-space:nowrap;overflow:hidden;
+  font-size:26px;font-weight:550;transform:none;will-change:auto;
+  transition:color 90ms linear,opacity 90ms linear
+}
+#dateDlg.pk #wMon div[data-i]{font-size:20px}
+@media(max-width:372px){
+  #dateDlg.pk .pk-h3,#dateDlg.pk .wheels{padding-inline:10px;column-gap:2px}
+  #dateDlg.pk .wheels::before{left:10px;right:10px}
+  #dateDlg.pk .pk-h3 span{font-size:10px;letter-spacing:.07em}
+  #dateDlg.pk .wheel div[data-i]{font-size:clamp(20px,6.6vw,24px)}
+  #dateDlg.pk #wMon div[data-i]{font-size:clamp(16px,5.25vw,19px)}
+}
+@media(max-height:520px){#dateDlg.pk{max-height:100%;overflow-y:auto}}
+@media(prefers-reduced-motion:reduce){#dateDlg.pk .wheel div[data-i]{transition:none}}
+
 @media(max-height:520px){#ov-time .dlg.pk{max-height:100%;overflow-y:auto}}
 
 #ov-time.show>.dlg{animation:none}
@@ -1752,7 +1779,7 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
     <div class="card">
       <button class="pref" id="stHelp" onclick="openHomeHelp()"><svg viewBox="0 0 24 24"><path d="M11 18h2v-2h-2zm1-16a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm0-14a4 4 0 0 0-4 4h2a2 2 0 1 1 4 0c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4z"/></svg><div><div class="t">Βοήθεια</div><div class="d">Προσαρμογή της Επισκόπησης και προσθήκη συναλλαγών.</div></div></button>
       <button class="pref" id="stOffline" onclick="openOfflinePage()"><svg viewBox="0 0 24 24"><path d="M19.4 10A7.5 7.5 0 0 0 5.4 8 6 6 0 0 0 6 20h13a5 5 0 0 0 .4-10zM19 18H6a4 4 0 0 1-.4-8l1.1-.1.5-1A5.5 5.5 0 0 1 17.5 10l.3 1.5 1.5.1A3 3 0 0 1 19 18zm-8.5-2.2-3-3 1.4-1.4 1.6 1.6 4.6-4.6 1.4 1.4z"/></svg><div><div class="t">Λειτουργία χωρίς σύνδεση</div><div class="d">Κατάσταση προετοιμασίας και ενημερώσεις της εφαρμογής.</div></div></button>
-      <div class="pref" style="cursor:default"><svg viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/></svg><div><div class="t">Έκδοση</div><div class="d" id="verInfo">32.10 (24-12-2026)</div></div></div>
+      <div class="pref" style="cursor:default"><svg viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/></svg><div><div class="t">Έκδοση</div><div class="d" id="verInfo">32.11 (24-12-2026)</div></div></div>
     </div>
   </div>
 </section>
@@ -1988,7 +2015,7 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
 <!-- ======== ΣΥΡΤΑΡΙ ======== -->
 <div class="dscrim" id="dscrim" onclick="closeDrawer()"></div>
 <nav class="drawer" id="drawer">
-  <div class="drawer-h"><img class="dh-icon" src="apple-touch-icon.png" width="44" height="44" alt="" draggable="false"><div class="dh-t"><span class="dh-name">Aurum</span><small>Έκδοση 32.10</small></div></div>
+  <div class="drawer-h"><img class="dh-icon" src="apple-touch-icon.png" width="44" height="44" alt="" draggable="false"><div class="dh-t"><span class="dh-name">Aurum</span><small>Έκδοση 32.11</small></div></div>
   <button class="dr on" data-v="v-home" onclick="navTop('v-home')"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg>Επισκόπηση</button>
   <button class="dr" data-v="v-summary" onclick="navTop('v-summary')"><svg viewBox="0 0 24 24"><path d="M3 5h18v2H3zm0 6h18v2H3zm0 6h18v2H3z"/></svg>Σύνοψη</button>
   <button class="dr" data-v="v-txs" onclick="navTop('v-txs')"><svg viewBox="0 0 24 24"><path d="M4 6h2v2H4zm4 0h12v2H8zM4 11h2v2H4zm4 0h12v2H8zm-4 5h2v2H4zm4 0h12v2H8z"/></svg>Συναλλαγές</button>
@@ -7881,7 +7908,7 @@ function csvReportHTML(R){
    · Έκδοση 30.6: ΜΙΑ συνάρτηση επιλογής στόχου (pwaPickTarget) για την ένδειξη ΚΑΙ για το «ΕΝΗΜΕΡΩΣΗ». Μια ελλιπής αναμένουσα έκδοση
      επιλέγεται (για επισκευή πριν την ενεργοποίηση) μόνο όταν δεν υπάρχει άλλος κατάλληλος, πλήρης στόχος.
    · Στην προεπισκόπηση του Claude (ή μέσα σε πλαίσιο) δεν καταχωρίζεται Service Worker. */
-const APP_VERSION='32.10';
+const APP_VERSION='32.11';
 const PWA={inited:false,state:'init',reg:null,info:null,cinfo:null,mismatch:null,updReady:false,later:false,applying:false,expect:null,applyTimer:0,
   reloadPending:false,pendingApply:false,lastCheck:0,updErr:false,checking:false,busy:false,regErr:null,asking:null,askBusy:false,lastAsk:0,src:null,rel:null,viaPrev:false};
 // Ασφαλείς οθόνες (χωρίς φόρμα): οι οθόνες γραφημάτων v-chcat / v-chtime ΔΕΝ περιλαμβάνονται (έχουν προσωρινές ρυθμίσεις)
