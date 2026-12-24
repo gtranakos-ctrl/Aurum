@@ -1149,14 +1149,19 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
 #ov-time .pk-h span:last-child{grid-column:3}
 #ov-time .pk-w .colon{width:24px;transform:none;font-size:28px}
 #ov-time .pk-w .wheel{
-  width:100px;min-width:0;overflow-x:hidden;overflow-y:auto;touch-action:pan-y;
-  overscroll-behavior:none;scroll-snap-type:y mandatory;overflow-anchor:none
+  width:100px;min-width:0;position:relative;overflow:hidden;overflow:clip;touch-action:none;
+  overscroll-behavior:none;scroll-snap-type:none;overflow-anchor:none;
+  -webkit-touch-callout:none;cursor:grab;user-select:none
 }
+#ov-time .pk-w .wheel:active{cursor:grabbing}
+#ov-time .pk-w .wheel:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;border-radius:12px}
 #ov-time .pk-w .wheel div[data-i]{
+  position:absolute;left:0;top:calc(50% - 22px);pointer-events:none;
   width:100%;height:44px;line-height:44px;white-space:nowrap;text-align:center;
   font-size:27px;font-weight:550;font-variant-numeric:tabular-nums;
-  transform:none;transition:none;will-change:auto;scroll-snap-align:center none
+  transition:opacity 85ms linear,color 85ms linear;will-change:transform;scroll-snap-align:none
 }
+@media (prefers-reduced-motion:reduce){#ov-time .pk-w .wheel div[data-i]{transition:none}}
 #ov-time .pk-w{flex:none}
 @media(max-height:520px){#ov-time .dlg.pk{max-height:100%;overflow-y:auto}}
 
@@ -1747,7 +1752,7 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
     <div class="card">
       <button class="pref" id="stHelp" onclick="openHomeHelp()"><svg viewBox="0 0 24 24"><path d="M11 18h2v-2h-2zm1-16a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm0-14a4 4 0 0 0-4 4h2a2 2 0 1 1 4 0c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4z"/></svg><div><div class="t">Βοήθεια</div><div class="d">Προσαρμογή της Επισκόπησης και προσθήκη συναλλαγών.</div></div></button>
       <button class="pref" id="stOffline" onclick="openOfflinePage()"><svg viewBox="0 0 24 24"><path d="M19.4 10A7.5 7.5 0 0 0 5.4 8 6 6 0 0 0 6 20h13a5 5 0 0 0 .4-10zM19 18H6a4 4 0 0 1-.4-8l1.1-.1.5-1A5.5 5.5 0 0 1 17.5 10l.3 1.5 1.5.1A3 3 0 0 1 19 18zm-8.5-2.2-3-3 1.4-1.4 1.6 1.6 4.6-4.6 1.4 1.4z"/></svg><div><div class="t">Λειτουργία χωρίς σύνδεση</div><div class="d">Κατάσταση προετοιμασίας και ενημερώσεις της εφαρμογής.</div></div></button>
-      <div class="pref" style="cursor:default"><svg viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/></svg><div><div class="t">Έκδοση</div><div class="d" id="verInfo">32.9 (21-12-2026)</div></div></div>
+      <div class="pref" style="cursor:default"><svg viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/></svg><div><div class="t">Έκδοση</div><div class="d" id="verInfo">32.10 (24-12-2026)</div></div></div>
     </div>
   </div>
 </section>
@@ -1983,7 +1988,7 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
 <!-- ======== ΣΥΡΤΑΡΙ ======== -->
 <div class="dscrim" id="dscrim" onclick="closeDrawer()"></div>
 <nav class="drawer" id="drawer">
-  <div class="drawer-h"><img class="dh-icon" src="apple-touch-icon.png" width="44" height="44" alt="" draggable="false"><div class="dh-t"><span class="dh-name">Aurum</span><small>Έκδοση 32.9</small></div></div>
+  <div class="drawer-h"><img class="dh-icon" src="apple-touch-icon.png" width="44" height="44" alt="" draggable="false"><div class="dh-t"><span class="dh-name">Aurum</span><small>Έκδοση 32.10</small></div></div>
   <button class="dr on" data-v="v-home" onclick="navTop('v-home')"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg>Επισκόπηση</button>
   <button class="dr" data-v="v-summary" onclick="navTop('v-summary')"><svg viewBox="0 0 24 24"><path d="M3 5h18v2H3zm0 6h18v2H3zm0 6h18v2H3z"/></svg>Σύνοψη</button>
   <button class="dr" data-v="v-txs" onclick="navTop('v-txs')"><svg viewBox="0 0 24 24"><path d="M4 6h2v2H4zm4 0h12v2H8zM4 11h2v2H4zm4 0h12v2H8zm-4 5h2v2H4zm4 0h12v2H8z"/></svg>Συναλλαγές</button>
@@ -2112,7 +2117,7 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
   <div class="dlg pk" role="dialog" aria-modal="true" aria-labelledby="pkTimeT">
     <div class="pk-t"><svg class="pk-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.4V12l3.2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="pkTimeT">Επιλογή ώρας</span></div>
     <div class="pk-h"><span>ΩΡΕΣ</span><span>ΛΕΠΤΑ</span></div>
-    <div class="wheels pk-w"><div class="wheel" id="wHour" role="listbox" aria-label="Ώρες"></div><div class="colon" aria-hidden="true">:</div><div class="wheel" id="wMin" role="listbox" aria-label="Λεπτά"></div></div>
+    <div class="wheels pk-w"><div class="wheel" id="wHour" tabindex="0" role="spinbutton" aria-valuemin="0" aria-valuemax="23" aria-valuenow="0" aria-label="Ώρες"></div><div class="colon" aria-hidden="true">:</div><div class="wheel" id="wMin" tabindex="0" role="spinbutton" aria-valuemin="0" aria-valuemax="59" aria-valuenow="0" aria-label="Λεπτά"></div></div>
     <div class="pk-now"><button class="pk-nb" id="pkNow" onclick="timeNow()"><svg class="pk-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.4V12l3.2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>ΤΩΡΑ</button></div>
     <div class="dlg-f pk-f"><button class="btn o" onclick="timeCancel()">ΑΚΥΡΩΣΗ</button><button class="btn pk-ok" id="pkTimeOk" onclick="timeOk()">ΕΠΙΒΕΒΑΙΩΣΗ</button></div>
   </div>
@@ -3231,7 +3236,10 @@ function updCtx(){
   document.body.dataset.ctx=bar&&bar.classList.contains('inc')?'inc':bar&&bar.classList.contains('alt')?'exp':'';
 }
 function showOverlay(id){updCtx();const o=$(id);o.style.zIndex=String(++ovZ);o.classList.add('show');} // ο τελευταίος διάλογος πάντα από πάνω
-function hideOverlay(id){$(id).classList.remove('show');}
+function hideOverlay(id){
+  if(id==='ov-time'&&clockPair)clockPair.forEach(w=>w.stop());
+  $(id).classList.remove('show');
+}
 function toggleDial(force){
   const show=force===undefined?!$('dial').classList.contains('show'):force;
   $('dial').classList.toggle('show',show);$('dialScrim').classList.toggle('show',show);$('fab').classList.toggle('open',show);
@@ -3982,8 +3990,6 @@ function wheelMark(el){
 }
 function wheelTo(el,i){
   const n=el.querySelectorAll('[data-i]').length; i=Math.max(0,Math.min(n-1,i));
-  // Οι τροχοί της ώρας κυλούν με το δάχτυλο. Το πάτημα επιλέγει αμέσως τη γραμμή.
-  if(el.id==='wHour'||el.id==='wMin'){setWheel(el,i);return;}
   el._target=i; wheelMark(el);
   if(RM()){ el.scrollTop=i*ROW; el._target=null; return; }
   el.scrollTo({top:i*ROW,behavior:'smooth'});
@@ -3997,28 +4003,136 @@ function wheelSettle(el){
 function wheelStop(el){ if(!el) return; clearTimeout(el._tt); if(el._raf){ cancelAnimationFrame(el._raf); el._raf=0; } el._target=null; el._mk=null; }
 let pkTok=0;
 
-/* Ώρα: πάντα 24ωρη μορφή 00–23 */
-/* Έκδοση 32.1 — premium επιλογέας ώρας: προσωρινή επιλογή μέχρι την ΕΠΙΒΕΒΑΙΩΣΗ· η αποθήκευση γίνεται ΜΟΝΟ από τη φόρμα.
-   Η ώρα είναι τοπική ΩΩ:ΛΛ (καμία μετατροπή ζώνης/UTC). Όλα τα λεπτά 00–59, 24ωρη μορφή, χωρίς ΠΜ/ΜΜ. */
+/* 32.10 — Κυκλική ώρα. Η θέση μετριέται σε γραμμές, χωρίς αρχή ή τέλος.
+   Μόνο η ένδειξη μετατρέπεται σε ώρα ή λεπτό. Οι τροχοί είναι ανεξάρτητοι. */
+function clockWheel(el,period){
+  const mod=(x,n)=>((x%n)+n)%n;
+  // Επαναχρησιμοποίηση εννέα γραμμών. Η αλλαγή περιεχομένου γίνεται έξω από τη μάσκα.
+  const cells=Array.from({length:9},()=>{
+    const row=document.createElement('div');
+    row.setAttribute('aria-hidden','true');el.append(row);return row;
+  });
+  let pos=0, center=null, frame=0, timer=0, contact=null, chosen=null;
+  function paint(x){
+    pos=x;
+    const c=Math.round(x);
+    for(let k=-4;k<=4;k++){
+      const i=c+k, row=cells[mod(i,9)];
+      if(c!==center){
+        const v=mod(i,period);
+        if(row.dataset.i!==String(v)){row.dataset.i=v;row.textContent=pad2(v);}
+        row.className=k===0?'c':Math.abs(k)===1?'n1':Math.abs(k)===2?'n2':'';
+      }
+      row.style.transform='translate3d(0,'+((i-x)*ROW)+'px,0)';
+    }
+    if(center!==c){
+      center=c;
+      el.setAttribute('aria-valuenow',String(mod(c,period)));
+      el.setAttribute('aria-valuetext',pad2(mod(c,period)));
+    }
+  }
+  function stop(){
+    if(frame)cancelAnimationFrame(frame);
+    clearTimeout(timer);frame=0;timer=0;chosen=null;
+  }
+  function reset(v){
+    stop();
+    const p=contact;contact=null;
+    if(p&&el.hasPointerCapture(p.id))el.releasePointerCapture(p.id);
+    paint(mod(v,period));
+  }
+  // Σύντομη επιβράδυνση ως την πλησιέστερη γραμμή, χωρίς αναπήδηση.
+  function glide(to,ms,explicit=false){
+    stop();
+    const from=pos, start=performance.now();
+    if(RM()||Math.abs(to-from)<0.001){paint(to);return;}
+    if(explicit)chosen=to;
+    function tick(now){
+      const t=Math.max(0,Math.min(1,(now-start)/ms));
+      paint(t===1?to:from+(to-from)*(1-(1-t)**3));
+      if(t<1)frame=requestAnimationFrame(tick);
+      else{frame=0;chosen=null;}
+    }
+    frame=requestAnimationFrame(tick);
+  }
+  function release(speed){
+    const v=RM()||Math.abs(speed)<0.12?0:Math.max(-3.8,Math.min(3.8,speed));
+    const duration=v?Math.min(780,230+185*Math.abs(v)):150;
+    const end=Math.round(pos+v*duration/(3*ROW));
+    glide(end,duration);
+  }
+  el.addEventListener('pointerdown',e=>{
+    if(contact||e.button!==0)return;
+    const moving=!!frame&&chosen===null;
+    stop();
+    contact={id:e.pointerId,x:e.clientX,y:e.clientY,last:e.clientY,t:e.timeStamp,start:pos,moved:false,v:0,moving};
+    try{el.setPointerCapture(e.pointerId);}catch(_){}
+  });
+  function drag(e){
+    const p=contact;
+    if(!p||e.pointerId!==p.id)return;
+    const distance=p.y-e.clientY;
+    if(!p.moved&&Math.abs(distance)<4)return;
+    const dt=e.timeStamp-p.t;
+    if(dt>0){
+      const speed=(p.last-e.clientY)/dt;
+      // Χρονικά σταθμισμένη ταχύτητα, ανεξάρτητα από τον ρυθμό καρέ.
+      const weight=p.moved&&Math.sign(speed)===Math.sign(p.v)?1-Math.exp(-dt/38):1;
+      p.v+=weight*(speed-p.v);
+      p.last=e.clientY;p.t=e.timeStamp;
+    }
+    p.moved=true;paint(p.start+distance/ROW);
+  }
+  el.addEventListener('pointermove',drag);
+  el.addEventListener('pointerup',e=>{
+    const p=contact;
+    if(!p||e.pointerId!==p.id)return;
+    if(e.clientY!==p.last)drag(e);
+    contact=null;
+    if(p.moved){release(e.timeStamp-p.t>75?0:p.v);return;}
+    if(p.moving||Math.abs(e.clientX-p.x)>10){release(0);return;}
+    const r=el.getBoundingClientRect();
+    const row=Math.round(pos+(e.clientY-r.top-r.height/2)/ROW);
+    glide(row,175,true);
+  });
+  function cancel(e){if(contact&&contact.id===e.pointerId){contact=null;release(0);}}
+  el.addEventListener('pointercancel',cancel);
+  el.addEventListener('lostpointercapture',cancel);
+  el.addEventListener('wheel',e=>{
+    if(e.ctrlKey||!e.deltaY||contact)return;
+    e.preventDefault();stop();
+    paint(pos+e.deltaY*(e.deltaMode===1?1:e.deltaMode===2?5:1/ROW));
+    timer=setTimeout(()=>release(0),100);
+  },{passive:false});
+  el.addEventListener('keydown',e=>{
+    if(contact||e.ctrlKey||e.altKey||e.metaKey)return;
+    const k=chosen??Math.round(pos);
+    const options={ArrowUp:k+1,ArrowDown:k-1,PageUp:k+5,PageDown:k-5,Home:k-mod(k,period),End:k-mod(k,period)+period-1};
+    if(!Object.prototype.hasOwnProperty.call(options,e.key))return;
+    e.preventDefault();glide(options[e.key],155,true);
+  });
+  return {reset,value:()=>mod(chosen??Math.round(pos),period),stop:()=>reset(Math.round(pos))};
+}
+let clockPair=null;
 function openTimePicker(){
-  if(!draft||!PREFS.ntxTime) return;
+  if(!draft||!PREFS.ntxTime)return;
   document.activeElement&&document.activeElement.blur();
   pkTok++;
+  if(!clockPair)clockPair=[clockWheel($('wHour'),24),clockWheel($('wMin'),60)];
   const [h,m]=draft.time.split(':').map(Number);
-  buildWheel($('wHour'),Array.from({length:24},(_,i)=>pad2(i)));
-  buildWheel($('wMin'),Array.from({length:60},(_,i)=>pad2(i)));
+  clockPair[0].reset(h);clockPair[1].reset(m);
   showOverlay('ov-time');
-  setWheel($('wHour'),h); setWheel($('wMin'),m);
 }
-// ΤΩΡΑ: η πραγματική τοπική ώρα της συσκευής εκείνη τη στιγμή· αλλάζει μόνο την προσωρινή επιλογή (δεν κλείνει, δεν αποθηκεύει)
-function timeNow(){ const t=new Date(); wheelTo($('wHour'),t.getHours()); wheelTo($('wMin'),t.getMinutes()); }
-function timeCancel(){ pkTok++; wheelStop($('wHour')); wheelStop($('wMin')); hideOverlay('ov-time'); }
+function timeNow(){
+  const t=new Date();clockPair[0].reset(t.getHours());clockPair[1].reset(t.getMinutes());
+}
+function timeCancel(){pkTok++;hideOverlay('ov-time');}
 function timeOk(){
-  pkTok++;
-  if(!draft){ hideOverlay('ov-time'); return; }
-  const h=wheelSettle($('wHour')), m=wheelSettle($('wMin'));   // τελική, οπτικά επιβεβαιωμένη τιμή
-  draft.time=pad2(h)+':'+pad2(m); hideOverlay('ov-time'); renderExpenseForm();
+  if(!draft||!clockPair||!$('ov-time').classList.contains('show')){timeCancel();return;}
+  const value=clockPair.map(w=>pad2(w.value())).join(':');
+  timeCancel();draft.time=value;renderExpenseForm();
 }
+
 
 /* Ημερομηνία */
 const Y0=2000, Y1=2050;
@@ -7767,7 +7881,7 @@ function csvReportHTML(R){
    · Έκδοση 30.6: ΜΙΑ συνάρτηση επιλογής στόχου (pwaPickTarget) για την ένδειξη ΚΑΙ για το «ΕΝΗΜΕΡΩΣΗ». Μια ελλιπής αναμένουσα έκδοση
      επιλέγεται (για επισκευή πριν την ενεργοποίηση) μόνο όταν δεν υπάρχει άλλος κατάλληλος, πλήρης στόχος.
    · Στην προεπισκόπηση του Claude (ή μέσα σε πλαίσιο) δεν καταχωρίζεται Service Worker. */
-const APP_VERSION='32.9';
+const APP_VERSION='32.10';
 const PWA={inited:false,state:'init',reg:null,info:null,cinfo:null,mismatch:null,updReady:false,later:false,applying:false,expect:null,applyTimer:0,
   reloadPending:false,pendingApply:false,lastCheck:0,updErr:false,checking:false,busy:false,regErr:null,asking:null,askBusy:false,lastAsk:0,src:null,rel:null,viaPrev:false};
 // Ασφαλείς οθόνες (χωρίς φόρμα): οι οθόνες γραφημάτων v-chcat / v-chtime ΔΕΝ περιλαμβάνονται (έχουν προσωρινές ρυθμίσεις)
