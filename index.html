@@ -1234,6 +1234,44 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
 #v-expense.typing-vv.low-vv>.appbar{display:none}
 #v-expense.typing-vv.low-vv>.bottombar{padding-block:3px}
 #v-expense.typing-vv.low-vv>.content{padding-top:2px}
+/* 32.14 — Σταθερό παράθυρο επιλογής κατηγορίας μόνο για έξοδα. */
+#ov-catpick.exp-pick{
+  --pick-gap: max(7vh,calc(var(--sat) + 8px));
+  align-items:flex-start;overflow:hidden;overscroll-behavior:none;
+  padding:var(--pick-gap) max(16px,calc(var(--sar) + 8px)) max(7vh,calc(var(--sab) + 8px)) max(16px,calc(var(--sal) + 8px))
+}
+#ov-catpick.exp-pick>.dlg{height:100%;max-height:100%;animation:none;overscroll-behavior:none}
+#ov-catpick.exp-pick #catPickHead{
+  padding:0;min-height:60px;flex:none;display:grid;grid-template-columns:64px minmax(0,1fr) 64px;
+  touch-action:none
+}
+#ov-catpick.exp-pick #catPickTitle{overflow-wrap:anywhere;line-height:1.16}
+#ov-catpick.exp-pick #catPickHead .ib{justify-self:center;touch-action:manipulation}
+#ov-catpick.exp-pick #catPickHead .ib:last-child{
+  width:64px;height:60px;border-radius:0;position:relative;background:transparent;
+}
+#ov-catpick.exp-pick #catPickHead .ib:last-child:before{
+  content:'';position:absolute;inset:9px 11px;background:rgba(0,0,0,.24);
+  border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff38;pointer-events:none
+}
+#ov-catpick.exp-pick #catPickHead .ib:last-child:active:before{background:rgba(0,0,0,.45)}
+#ov-catpick.exp-pick #catPickHead .ib:last-child svg{width:32px;height:32px;position:relative;stroke:currentColor;stroke-width:.7;pointer-events:none}
+#ov-catpick.exp-pick #catPickList{
+  min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:none;
+  touch-action:pan-y pinch-zoom;overflow-anchor:none;scroll-behavior:auto
+}
+#ov-catpick.exp-pick #catPickMgr,#ov-catpick.exp-pick #catSearchBox{flex:none}
+#ov-catpick.exp-pick #catPickMgr{touch-action:manipulation}
+#ov-catpick.exp-pick.pick-key{bottom:auto;padding-block:var(--pick-gap) 6px}
+#ov-catpick.exp-pick.pick-key.pick-low #catPickMgr{display:none}
+#ov-catpick.exp-pick.pick-key.pick-low #catSearchBox{padding-block:2px}
+#ov-catpick.exp-pick.pick-key.pick-low{padding-block:0}
+/* 32.15 — Μεγαλύτερο παράθυρο επιλογής σε έξοδο, εντός της ασφαλούς περιοχής. */
+#ov-catpick.exp-pick{
+  --pick-gap:calc(var(--sat) + 4px);
+  padding:var(--pick-gap) calc(var(--sar) + 5px) calc(var(--sab) + 4px) calc(var(--sal) + 5px)
+}
+#ov-catpick.exp-pick>.dlg{max-width:860px}
 </style>
 </head>
 <body>
@@ -1816,7 +1854,7 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
     <div class="card">
       <button class="pref" id="stHelp" onclick="openHomeHelp()"><svg viewBox="0 0 24 24"><path d="M11 18h2v-2h-2zm1-16a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm0-14a4 4 0 0 0-4 4h2a2 2 0 1 1 4 0c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4z"/></svg><div><div class="t">Βοήθεια</div><div class="d">Προσαρμογή της Επισκόπησης και προσθήκη συναλλαγών.</div></div></button>
       <button class="pref" id="stOffline" onclick="openOfflinePage()"><svg viewBox="0 0 24 24"><path d="M19.4 10A7.5 7.5 0 0 0 5.4 8 6 6 0 0 0 6 20h13a5 5 0 0 0 .4-10zM19 18H6a4 4 0 0 1-.4-8l1.1-.1.5-1A5.5 5.5 0 0 1 17.5 10l.3 1.5 1.5.1A3 3 0 0 1 19 18zm-8.5-2.2-3-3 1.4-1.4 1.6 1.6 4.6-4.6 1.4 1.4z"/></svg><div><div class="t">Λειτουργία χωρίς σύνδεση</div><div class="d">Κατάσταση προετοιμασίας και ενημερώσεις της εφαρμογής.</div></div></button>
-      <div class="pref" style="cursor:default"><svg viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/></svg><div><div class="t">Έκδοση</div><div class="d" id="verInfo">32.13 (29-12-2026)</div></div></div>
+      <div class="pref" style="cursor:default"><svg viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/></svg><div><div class="t">Έκδοση</div><div class="d" id="verInfo">32.15 (29-12-2026)</div></div></div>
     </div>
   </div>
 </section>
@@ -2052,7 +2090,7 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
 <!-- ======== ΣΥΡΤΑΡΙ ======== -->
 <div class="dscrim" id="dscrim" onclick="closeDrawer()"></div>
 <nav class="drawer" id="drawer">
-  <div class="drawer-h"><img class="dh-icon" src="apple-touch-icon.png" width="44" height="44" alt="" draggable="false"><div class="dh-t"><span class="dh-name">Aurum</span><small>Έκδοση 32.13</small></div></div>
+  <div class="drawer-h"><img class="dh-icon" src="apple-touch-icon.png" width="44" height="44" alt="" draggable="false"><div class="dh-t"><span class="dh-name">Aurum</span><small>Έκδοση 32.15</small></div></div>
   <button class="dr on" data-v="v-home" onclick="navTop('v-home')"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg>Επισκόπηση</button>
   <button class="dr" data-v="v-summary" onclick="navTop('v-summary')"><svg viewBox="0 0 24 24"><path d="M3 5h18v2H3zm0 6h18v2H3zm0 6h18v2H3z"/></svg>Σύνοψη</button>
   <button class="dr" data-v="v-txs" onclick="navTop('v-txs')"><svg viewBox="0 0 24 24"><path d="M4 6h2v2H4zm4 0h12v2H8zM4 11h2v2H4zm4 0h12v2H8zm-4 5h2v2H4zm4 0h12v2H8z"/></svg>Συναλλαγές</button>
@@ -3301,6 +3339,7 @@ function updCtx(){
 }
 function showOverlay(id){updCtx();const o=$(id);o.style.zIndex=String(++ovZ);o.classList.add('show');} // ο τελευταίος διάλογος πάντα από πάνω
 function hideOverlay(id){
+  if(id==='ov-catpick')expensePicker.close();
   if(id==='ov-time'&&clockPair)clockPair.forEach(w=>w.stop());
   $(id).classList.remove('show');
 }
@@ -4231,6 +4270,41 @@ function dateOk(){
 /* ---------- Επιλογή κατηγορίας (για έξοδο ή για βασική κατηγορία) ---------- */
 const expanded=new Set();
 let pickMode='expense', pickKind='expense';
+/* 32.14 — Περιορισμός της κύλισης στα δύο άκρα και ορατό Χ στην αναζήτηση. */
+const expensePicker=(()=>{
+ const o=$('ov-catpick'), list=$('catPickList'), field=$('catSearch'), vv=window.visualViewport;
+ let y=null;
+ function fit(){
+   const key=!!vv && Math.abs(vv.scale-1)<.02 && innerHeight-vv.height>70;
+   const z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;
+   o.classList.toggle('pick-key',key);
+   o.classList.toggle('pick-low',key&&vv.height/z<265);
+   o.style.top=key?Math.max(0,vv.offsetTop)/z+'px':'';
+   o.style.height=key?vv.height/z+'px':'';
+ }
+ function touch(e){y=e.touches.length===1?e.touches[0].clientY:null}
+ function move(e){
+   if(y===null||e.touches.length!==1||!e.cancelable||field.contains(e.target))return;
+   const next=e.touches[0].clientY, dy=next-y; y=next;
+   if(!dy)return;
+   const max=list.scrollHeight-list.clientHeight;
+   if(!list.contains(e.target)||max<=0||(dy>0&&list.scrollTop<=0)||(dy<0&&list.scrollTop>=max-.5))e.preventDefault();
+ }
+ function close(){
+   if(!o.classList.contains('exp-pick'))return;
+   if(vv){vv.removeEventListener('resize',fit);vv.removeEventListener('scroll',fit)}
+   o.removeEventListener('touchstart',touch);o.removeEventListener('touchmove',move);
+   if(document.activeElement===field)field.blur();
+   y=null;o.classList.remove('exp-pick','pick-key','pick-low');o.style.top='';o.style.height='';
+ }
+ function open(){
+   cancelAuto();o.classList.add('exp-pick');
+   if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit)}
+   o.addEventListener('touchstart',touch,{passive:true});o.addEventListener('touchmove',move,{passive:false});
+   fit();list.scrollTop=0;
+ }
+ return {open,close};
+})();
 function openCatPicker(){
   if(!formOnTop())return;
   document.activeElement&&document.activeElement.blur();
@@ -4241,6 +4315,7 @@ function openCatPicker(){
   $('catPickHead').className='dlg-h'+(pickKind==='income'?' inc':'');
   $('catSearch').value='';$('catSearchBox').classList.remove('show');
   renderCatPicker(); showOverlay('ov-catpick');
+  if(pickKind==='expense')expensePicker.open();
 }
 function openParentPicker(){
   document.activeElement&&document.activeElement.blur();
@@ -7945,7 +8020,7 @@ function csvReportHTML(R){
    · Έκδοση 30.6: ΜΙΑ συνάρτηση επιλογής στόχου (pwaPickTarget) για την ένδειξη ΚΑΙ για το «ΕΝΗΜΕΡΩΣΗ». Μια ελλιπής αναμένουσα έκδοση
      επιλέγεται (για επισκευή πριν την ενεργοποίηση) μόνο όταν δεν υπάρχει άλλος κατάλληλος, πλήρης στόχος.
    · Στην προεπισκόπηση του Claude (ή μέσα σε πλαίσιο) δεν καταχωρίζεται Service Worker. */
-const APP_VERSION='32.13';
+const APP_VERSION='32.15';
 const PWA={inited:false,state:'init',reg:null,info:null,cinfo:null,mismatch:null,updReady:false,later:false,applying:false,expect:null,applyTimer:0,
   reloadPending:false,pendingApply:false,lastCheck:0,updErr:false,checking:false,busy:false,regErr:null,asking:null,askBusy:false,lastAsk:0,src:null,rel:null,viaPrev:false};
 // Ασφαλείς οθόνες (χωρίς φόρμα): οι οθόνες γραφημάτων v-chcat / v-chtime ΔΕΝ περιλαμβάνονται (έχουν προσωρινές ρυθμίσεις)
