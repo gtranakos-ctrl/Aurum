@@ -1212,6 +1212,28 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
   min-height:78px;padding:10px 80px 10px 14px;
   display:flex;flex-direction:column;justify-content:center;overflow-wrap:anywhere;
 }
+/* 32.13 — Η λίστα κυλά ανεξάρτητα από τις καρτέλες και το κουμπί προσθήκης. */
+#v-cats{overflow:hidden;overscroll-behavior:none}
+#v-cats>.appbar,#v-cats>.tabs{flex:none}
+#v-cats>.content{
+  min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:none;
+  touch-action:pan-y pinch-zoom;padding-bottom:calc(var(--sab) + 86px)
+}
+#catMgrList{margin-bottom:0}
+#catMgrList .n{min-width:0;overflow-wrap:anywhere}
+/* Το κείμενο και ο δρομέας έχουν ρητό χρώμα στο σκούρο πεδίο. */
+#expPayee,#expNotes{
+  color-scheme:dark;color:var(--text);-webkit-text-fill-color:var(--text);
+  caret-color:var(--gold);font-size:max(16px,1rem)
+}
+#expPayee::placeholder,#expNotes::placeholder{-webkit-text-fill-color:var(--text2);color:var(--text2);opacity:1}
+#expPayee:focus,#expNotes:focus{background-color:var(--field)}
+#v-expense.typing-vv{bottom:auto;overflow:hidden}
+#v-expense.typing-vv>.content{min-height:0;overscroll-behavior:none;overflow-anchor:none}
+#v-expense.typing-vv>.bottombar{padding-block:7px;flex:none}
+#v-expense.typing-vv.low-vv>.appbar{display:none}
+#v-expense.typing-vv.low-vv>.bottombar{padding-block:3px}
+#v-expense.typing-vv.low-vv>.content{padding-top:2px}
 </style>
 </head>
 <body>
@@ -1794,7 +1816,7 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
     <div class="card">
       <button class="pref" id="stHelp" onclick="openHomeHelp()"><svg viewBox="0 0 24 24"><path d="M11 18h2v-2h-2zm1-16a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm0-14a4 4 0 0 0-4 4h2a2 2 0 1 1 4 0c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4z"/></svg><div><div class="t">Βοήθεια</div><div class="d">Προσαρμογή της Επισκόπησης και προσθήκη συναλλαγών.</div></div></button>
       <button class="pref" id="stOffline" onclick="openOfflinePage()"><svg viewBox="0 0 24 24"><path d="M19.4 10A7.5 7.5 0 0 0 5.4 8 6 6 0 0 0 6 20h13a5 5 0 0 0 .4-10zM19 18H6a4 4 0 0 1-.4-8l1.1-.1.5-1A5.5 5.5 0 0 1 17.5 10l.3 1.5 1.5.1A3 3 0 0 1 19 18zm-8.5-2.2-3-3 1.4-1.4 1.6 1.6 4.6-4.6 1.4 1.4z"/></svg><div><div class="t">Λειτουργία χωρίς σύνδεση</div><div class="d">Κατάσταση προετοιμασίας και ενημερώσεις της εφαρμογής.</div></div></button>
-      <div class="pref" style="cursor:default"><svg viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/></svg><div><div class="t">Έκδοση</div><div class="d" id="verInfo">32.12 (25-12-2026)</div></div></div>
+      <div class="pref" style="cursor:default"><svg viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/></svg><div><div class="t">Έκδοση</div><div class="d" id="verInfo">32.13 (29-12-2026)</div></div></div>
     </div>
   </div>
 </section>
@@ -2030,7 +2052,7 @@ input.fld:focus,textarea.fld:focus,select.fld:focus,.fld:focus-visible{outline:n
 <!-- ======== ΣΥΡΤΑΡΙ ======== -->
 <div class="dscrim" id="dscrim" onclick="closeDrawer()"></div>
 <nav class="drawer" id="drawer">
-  <div class="drawer-h"><img class="dh-icon" src="apple-touch-icon.png" width="44" height="44" alt="" draggable="false"><div class="dh-t"><span class="dh-name">Aurum</span><small>Έκδοση 32.12</small></div></div>
+  <div class="drawer-h"><img class="dh-icon" src="apple-touch-icon.png" width="44" height="44" alt="" draggable="false"><div class="dh-t"><span class="dh-name">Aurum</span><small>Έκδοση 32.13</small></div></div>
   <button class="dr on" data-v="v-home" onclick="navTop('v-home')"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg>Επισκόπηση</button>
   <button class="dr" data-v="v-summary" onclick="navTop('v-summary')"><svg viewBox="0 0 24 24"><path d="M3 5h18v2H3zm0 6h18v2H3zm0 6h18v2H3z"/></svg>Σύνοψη</button>
   <button class="dr" data-v="v-txs" onclick="navTop('v-txs')"><svg viewBox="0 0 24 24"><path d="M4 6h2v2H4zm4 0h12v2H8zM4 11h2v2H4zm4 0h12v2H8zm-4 5h2v2H4zm4 0h12v2H8z"/></svg>Συναλλαγές</button>
@@ -7923,7 +7945,7 @@ function csvReportHTML(R){
    · Έκδοση 30.6: ΜΙΑ συνάρτηση επιλογής στόχου (pwaPickTarget) για την ένδειξη ΚΑΙ για το «ΕΝΗΜΕΡΩΣΗ». Μια ελλιπής αναμένουσα έκδοση
      επιλέγεται (για επισκευή πριν την ενεργοποίηση) μόνο όταν δεν υπάρχει άλλος κατάλληλος, πλήρης στόχος.
    · Στην προεπισκόπηση του Claude (ή μέσα σε πλαίσιο) δεν καταχωρίζεται Service Worker. */
-const APP_VERSION='32.12';
+const APP_VERSION='32.13';
 const PWA={inited:false,state:'init',reg:null,info:null,cinfo:null,mismatch:null,updReady:false,later:false,applying:false,expect:null,applyTimer:0,
   reloadPending:false,pendingApply:false,lastCheck:0,updErr:false,checking:false,busy:false,regErr:null,asking:null,askBusy:false,lastAsk:0,src:null,rel:null,viaPrev:false};
 // Ασφαλείς οθόνες (χωρίς φόρμα): οι οθόνες γραφημάτων v-chcat / v-chtime ΔΕΝ περιλαμβάνονται (έχουν προσωρινές ρυθμίσεις)
@@ -8572,6 +8594,54 @@ document.addEventListener('keydown',e=>{
   const top=[...document.querySelectorAll('.overlay.show')].sort((a,b)=>(+a.style.zIndex||0)-(+b.style.zIndex||0)).pop();
   if(top&&top.id==='ov-catedit'){ e.preventDefault(); ceClose(); }
 });
+/* 32.13 — Όσο γράφουμε, χωράμε τη φόρμα στο ορατό τμήμα του παραθύρου. */
+;(()=>{
+ const page=$('v-expense'), area=page.querySelector('.content');
+ const fields=[$('expPayee'),$('expNotes')], vv=window.visualViewport;
+ let raf=0, closing=0, watching=false;
+ function reset(){
+   page.classList.remove('typing-vv','low-vv');
+   page.style.removeProperty('height');page.style.removeProperty('top');
+ }
+ function fit(){
+   raf=0;
+   const field=document.activeElement;
+   if(!fields.includes(field)||!page.classList.contains('active'))return;
+   const zoom=parseFloat(getComputedStyle(document.documentElement).zoom)||1;
+   const h=(vv?vv.height:innerHeight)/zoom;
+   if(vv && Math.abs(vv.scale-1)<.02 && innerHeight-vv.height>70){
+     const y=Math.max(0,vv.offsetTop)/zoom;
+     page.style.top=y+'px';page.style.height=h+'px';
+     page.classList.add('typing-vv');page.classList.toggle('low-vv',h<265);
+   }else reset();
+   const r=field.getBoundingClientRect(), a=area.getBoundingClientRect();
+   const gap=Math.min(12*zoom,Math.max(0,(a.height-r.height)/2));
+   if(r.bottom>a.bottom-gap)area.scrollTop+=Math.ceil((r.bottom-a.bottom+gap)/zoom);
+   else if(r.top<a.top+gap)area.scrollTop-=Math.ceil((a.top+gap-r.top)/zoom);
+ }
+ function schedule(){if(!raf)raf=requestAnimationFrame(fit)}
+ function stop(){
+   clearTimeout(closing);cancelAnimationFrame(raf);raf=0;watching=false;
+   window.removeEventListener('resize',schedule);
+   if(vv){vv.removeEventListener('resize',schedule);vv.removeEventListener('scroll',schedule)}
+   reset();
+ }
+ function start(){
+   clearTimeout(closing);
+   if(!watching){
+     watching=true;window.addEventListener('resize',schedule);
+     if(vv){vv.addEventListener('resize',schedule);vv.addEventListener('scroll',schedule)}
+   }
+   schedule();
+ }
+ for(const field of fields){
+   field.addEventListener('focus',start);
+   field.addEventListener('blur',()=>{
+     // Αφήνουμε το πάτημα στα κουμπιά να ολοκληρωθεί πριν αλλάξει η διάταξη.
+     clearTimeout(closing);closing=setTimeout(stop,320);
+   });
+ }
+})();
 </script>
 </body>
 </html>
